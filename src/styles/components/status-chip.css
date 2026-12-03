@@ -1,0 +1,29 @@
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+}
+
+.status-chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+.status-chip--progress {
+  background: var(--status-progress-bg);
+  color: var(--status-progress-fg);
+}
+
+.status-chip--done {
+  background: var(--status-done-bg);
+  color: var(--status-done-fg);
+}

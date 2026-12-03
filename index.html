@@ -8,11 +8,49 @@
       name="description"
       content="Portfólio de Jordan Zitzke Pinho: projetos de Análise de Dados, Ciência de Dados e Machine Learning."
     />
+    <link
+      rel="preload"
+      href="/fonts/Inter-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
   </head>
   <body>
     <main>
-      <h1>Jordan Pinho</h1>
-      <p>Análise e Ciência de Dados. Site em construção.</p>
+      <section class="section" aria-labelledby="titulo">
+        <div class="container flow">
+          <p class="section-label">Análise e Ciência de Dados</p>
+          <h1 id="titulo">Jordan Pinho</h1>
+          <p>Mestre em Engenharia de Computação (FURG). Resolvo problemas de negócio com dados.</p>
+          <p class="btn-row">
+            <a class="btn btn--primary" href="#projetos">Ver projetos</a>
+            <a class="btn btn--secondary" href="https://github.com/JordanZitzke">GitHub</a>
+          </p>
+        </div>
+      </section>
+
+      <section id="projetos" class="section section--surface" aria-labelledby="titulo-projetos">
+        <div class="container flow">
+          <p class="section-label"><span class="num">01</span> — Projetos</p>
+          <h2 id="titulo-projetos">Projetos</h2>
+          <article class="card">
+            <div class="card__meta">
+              <span class="status-chip status-chip--progress">Em andamento</span>
+              <span>Sprint 2/6</span>
+            </div>
+            <h3 class="card__title">
+              <a class="card__link" href="#projetos">AutoMarket Analytics</a>
+            </h3>
+            <p class="card__text">Quanto vale um carro usado, e o que mais pesa no preço?</p>
+            <ul class="card__stack">
+              <li>Python</li>
+              <li>PostgreSQL</li>
+              <li>XGBoost</li>
+            </ul>
+          </article>
+        </div>
+      </section>
     </main>
     <script type="module" src="/src/main.js"></script>
   </body>
