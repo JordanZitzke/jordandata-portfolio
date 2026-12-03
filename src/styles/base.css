@@ -124,3 +124,11 @@ a {
     scroll-behavior: smooth;
   }
 }
+
+/* Cabeçalho de seção: label + título */
+.section-head {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 900px;
+  margin-bottom: var(--space-12);
+}

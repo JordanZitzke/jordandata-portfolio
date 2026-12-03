@@ -1,10 +1,13 @@
 /* Ex.: 01 — PROJETOS */
 .section-label {
-  margin-bottom: var(--space-4);
-  color: var(--color-muted);
+  color: var(--color-accent);
   font-family: var(--font-mono);
   font-size: var(--fs-13);
   font-weight: var(--fw-medium);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
+}
+
+.section-label--muted {
+  color: var(--color-muted);
 }

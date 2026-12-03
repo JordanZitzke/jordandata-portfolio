@@ -91,7 +91,9 @@
       <section class="hero" aria-labelledby="titulo">
         <div class="container hero__grid">
           <div class="flow">
-            <p class="section-label">Análise de Dados · Ciência de Dados · Machine Learning</p>
+            <p class="section-label section-label--muted">
+              Análise de Dados · Ciência de Dados · Machine Learning
+            </p>
             <h1 id="titulo" class="hero__title">
               Transformo dados brutos em decisões que dá para defender.
             </h1>
@@ -126,6 +128,264 @@
               <dd class="facts__value">{{location}}</dd>
             </div>
           </dl>
+        </div>
+      </section>
+
+      <section id="projetos" class="section section--surface" aria-labelledby="titulo-projetos">
+        <div class="container">
+          <header class="section-head">
+            <p class="section-label"><span class="num">01</span> — Projetos</p>
+            <h2 id="titulo-projetos">Cada projeto começa com uma pergunta de negócio.</h2>
+          </header>
+
+          <div class="cards">
+            <article class="card">
+              <div class="card__cover" aria-hidden="true">
+                <svg viewBox="0 0 300 100" preserveAspectRatio="none">
+                  <path class="cover__axis" d="M0 98H300" />
+                  <path class="cover__context" d="M0 14C60 40 100 66 160 78S260 90 300 92" />
+                  <path class="cover__highlight" d="M0 8C60 26 100 46 160 58S260 72 300 76" />
+                </svg>
+              </div>
+              <div class="card__body">
+                <div class="card__meta">
+                  <span class="status-chip status-chip--neutral">Ciência de Dados</span>
+                  <span class="status-chip status-chip--progress">Em andamento · Sprint 2/6</span>
+                </div>
+                <h3 class="card__title">AutoMarket Analytics</h3>
+                <p class="card__text">
+                  Quanto vale um carro usado, e o que mais pesa no preço? Modelo de regressão
+                  servido via API e acompanhado em dashboard.
+                </p>
+                <p class="card__finding">
+                  <strong>Achado principal:</strong> [preencher ao fim da análise]
+                </p>
+                <ul class="card__stack">
+                  <li>Python</li>
+                  <li>PostgreSQL</li>
+                  <li>XGBoost</li>
+                  <li>FastAPI</li>
+                  <li>Docker</li>
+                  <li>K8s</li>
+                  <li>Power BI</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card__cover" aria-hidden="true">
+                <svg viewBox="0 0 300 100" preserveAspectRatio="none">
+                  <path class="cover__axis" d="M0 98H300" />
+                  <rect class="cover__bar--highlight" x="4" y="10" width="26" height="88" />
+                  <rect class="cover__bar" x="42" y="22" width="26" height="76" />
+                  <rect class="cover__bar" x="80" y="30" width="26" height="68" />
+                  <rect class="cover__bar" x="118" y="38" width="26" height="60" />
+                  <rect class="cover__bar" x="156" y="46" width="26" height="52" />
+                  <rect class="cover__bar" x="194" y="56" width="26" height="42" />
+                  <rect class="cover__bar" x="232" y="64" width="26" height="34" />
+                  <rect class="cover__bar" x="270" y="76" width="26" height="22" />
+                </svg>
+              </div>
+              <div class="card__body">
+                <div class="card__meta">
+                  <span class="status-chip status-chip--neutral">Análise de Dados</span>
+                  <span class="status-chip status-chip--progress">Em andamento</span>
+                </div>
+                <h3 class="card__title">[Projeto de futebol]</h3>
+                <p class="card__text">
+                  [Pergunta de negócio, ex.: o que separa os times que sobem dos que caem?]
+                </p>
+                <p class="card__finding"><strong>Achado principal:</strong> [preencher]</p>
+                <ul class="card__stack">
+                  <li>SQL</li>
+                  <li>Python</li>
+                  <li>Pandas</li>
+                  <li>Power BI</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card__cover" aria-hidden="true">
+                <svg viewBox="0 0 300 100" preserveAspectRatio="none">
+                  <path class="cover__axis" d="M0 98H300" />
+                  <path class="cover__trend" d="M10 92L290 8" />
+                  <circle class="cover__dot" cx="40" cy="80" r="4" />
+                  <circle class="cover__dot" cx="70" cy="76" r="4" />
+                  <circle class="cover__dot" cx="100" cy="62" r="4" />
+                  <circle class="cover__dot" cx="130" cy="58" r="4" />
+                  <circle class="cover__dot" cx="160" cy="44" r="4" />
+                  <circle class="cover__dot" cx="190" cy="48" r="4" />
+                  <circle class="cover__dot" cx="220" cy="30" r="4" />
+                  <circle class="cover__dot" cx="250" cy="26" r="4" />
+                  <circle class="cover__dot" cx="280" cy="14" r="4" />
+                </svg>
+              </div>
+              <div class="card__body">
+                <div class="card__meta">
+                  <span class="status-chip status-chip--neutral">Ciência de Dados</span>
+                  <span class="status-chip status-chip--done">Concluído</span>
+                </div>
+                <h3 class="card__title">Afinidade proteína-ligante com OnionNet</h3>
+                <p class="card__text">
+                  Pesquisa do mestrado: modificações na arquitetura OnionNet para prever afinidade
+                  de ligação a partir de estruturas 3D.
+                </p>
+                <p class="card__finding">
+                  <strong>Achado principal:</strong> [resultado da dissertação, em uma frase]
+                </p>
+                <ul class="card__stack">
+                  <li>Python</li>
+                  <li>TensorFlow/Keras</li>
+                  <li>CNN</li>
+                  <li>LaTeX</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="como-funciona" class="section" aria-labelledby="titulo-case">
+        <div class="container">
+          <header class="section-head">
+            <p class="section-label"><span class="num">02</span> — Como cada case é contado</p>
+            <h2 id="titulo-case">
+              Do problema ao impacto, com o achado logo no título do gráfico.
+            </h2>
+          </header>
+
+          <div class="case-model">
+            <ol class="pace">
+              <li>
+                <p class="pace__step">P · Plan</p>
+                <h3 class="pace__title">Problema e pergunta de negócio</h3>
+                <p class="pace__text">Quem decide o quê com essa resposta.</p>
+              </li>
+              <li>
+                <p class="pace__step">A · Analyze</p>
+                <h3 class="pace__title">Dados e limpeza</h3>
+                <p class="pace__text">Fonte, volume, problemas encontrados.</p>
+              </li>
+              <li>
+                <p class="pace__step">C · Construct</p>
+                <h3 class="pace__title">Método e modelo</h3>
+                <p class="pace__text">Baseline, métrica escolhida e por quê.</p>
+              </li>
+              <li>
+                <p class="pace__step">E · Execute</p>
+                <h3 class="pace__title">Achados, recomendação e próximos passos</h3>
+                <p class="pace__text">O que muda na decisão, e as limitações.</p>
+              </li>
+            </ol>
+
+            <figure class="chart">
+              <figcaption>
+                <p class="chart__title">
+                  [Achado escrito como frase: ex. “Quilometragem pesa mais no preço que o ano do
+                  modelo”]
+                </p>
+                <p class="chart__subtitle">
+                  Importância das variáveis no modelo de preço · dados ilustrativos
+                </p>
+              </figcaption>
+
+              <ul
+                class="bars"
+                style="--max: 0.31"
+                role="img"
+                aria-label="Gráfico de barras com dados ilustrativos: Quilometragem 0,31; Ano do modelo 0,23; Marca 0,17; Potência 0,12; Combustível 0,09; Câmbio 0,05."
+              >
+                <li class="bars__row bars__row--highlight">
+                  <span>Quilometragem</span>
+                  <span class="bars__track">
+                    <span class="bars__bar" style="--v: 0.31"></span>
+                    <span class="bars__value">0,31</span>
+                  </span>
+                </li>
+                <li class="bars__row">
+                  <span>Ano do modelo</span>
+                  <span class="bars__track">
+                    <span class="bars__bar" style="--v: 0.23"></span>
+                    <span class="bars__value">0,23</span>
+                  </span>
+                </li>
+                <li class="bars__row">
+                  <span>Marca</span>
+                  <span class="bars__track">
+                    <span class="bars__bar" style="--v: 0.17"></span>
+                    <span class="bars__value">0,17</span>
+                  </span>
+                </li>
+                <li class="bars__row">
+                  <span>Potência</span>
+                  <span class="bars__track">
+                    <span class="bars__bar" style="--v: 0.12"></span>
+                    <span class="bars__value">0,12</span>
+                  </span>
+                </li>
+                <li class="bars__row">
+                  <span>Combustível</span>
+                  <span class="bars__track">
+                    <span class="bars__bar" style="--v: 0.09"></span>
+                    <span class="bars__value">0,09</span>
+                  </span>
+                </li>
+                <li class="bars__row">
+                  <span>Câmbio</span>
+                  <span class="bars__track">
+                    <span class="bars__bar" style="--v: 0.05"></span>
+                    <span class="bars__value">0,05</span>
+                  </span>
+                </li>
+              </ul>
+
+              <p class="chart__note">
+                <strong>Recomendação:</strong> [o que o negócio deve fazer com isso, em uma ou duas
+                frases]
+              </p>
+              <p class="chart__source">
+                Fonte: dados ilustrativos, só para mostrar o formato dos cases.
+              </p>
+              <details class="chart__table">
+                <summary>Ver dados em tabela</summary>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Variável</th>
+                      <th scope="col">Importância</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Quilometragem</td>
+                      <td>0,31</td>
+                    </tr>
+                    <tr>
+                      <td>Ano do modelo</td>
+                      <td>0,23</td>
+                    </tr>
+                    <tr>
+                      <td>Marca</td>
+                      <td>0,17</td>
+                    </tr>
+                    <tr>
+                      <td>Potência</td>
+                      <td>0,12</td>
+                    </tr>
+                    <tr>
+                      <td>Combustível</td>
+                      <td>0,09</td>
+                    </tr>
+                    <tr>
+                      <td>Câmbio</td>
+                      <td>0,05</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </details>
+            </figure>
+          </div>
         </div>
       </section>
     </main>
