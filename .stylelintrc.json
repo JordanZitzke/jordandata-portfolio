@@ -1,3 +1,17 @@
 {
-  "extends": ["stylelint-config-standard"]
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      { "message": "Use kebab-case com BEM (bloco__elemento--modificador)" }
+    ],
+    "color-no-hex": [true, { "message": "Use uma variável de tokens.css em vez de cor fixa" }],
+    "color-named": ["never", { "message": "Use uma variável de tokens.css em vez de cor fixa" }]
+  },
+  "overrides": [
+    {
+      "files": ["src/styles/tokens.css"],
+      "rules": { "color-no-hex": null, "color-named": null }
+    }
+  ]
 }
