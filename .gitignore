@@ -1,0 +1,23 @@
+# dependências
+node_modules/
+
+# build
+dist/
+
+# variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+
+# Lighthouse CI
+.lighthouseci/
+
+# sistema / editor
+.DS_Store
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
