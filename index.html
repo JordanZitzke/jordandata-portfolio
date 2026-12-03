@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jordan Pinho — Análise e Ciência de Dados</title>
+    <title>Jordan Pinho — Análise de Dados, Ciência de Dados e Machine Learning</title>
     <meta
       name="description"
-      content="Portfólio de Jordan Zitzke Pinho: projetos de Análise de Dados, Ciência de Dados e Machine Learning."
+      content="Portfólio de Jordan Zitzke Pinho: projetos de Análise de Dados, Ciência de Dados e Machine Learning, do pipeline ao dashboard."
     />
     <link
       rel="preload"
@@ -17,38 +17,115 @@
     />
   </head>
   <body>
-    <main>
-      <section class="section" aria-labelledby="titulo">
-        <div class="container flow">
-          <p class="section-label">Análise e Ciência de Dados</p>
-          <h1 id="titulo">Jordan Pinho</h1>
-          <p>Mestre em Engenharia de Computação (FURG). Resolvo problemas de negócio com dados.</p>
-          <p class="btn-row">
-            <a class="btn btn--primary" href="#projetos">Ver projetos</a>
-            <a class="btn btn--secondary" href="https://github.com/JordanZitzke">GitHub</a>
-          </p>
-        </div>
-      </section>
+    <header class="nav">
+      <div class="container nav__inner">
+        <a class="nav__logo" href="/" aria-label="jordandata, página inicial"
+          >jordan<span>data</span></a
+        >
 
-      <section id="projetos" class="section section--surface" aria-labelledby="titulo-projetos">
-        <div class="container flow">
-          <p class="section-label"><span class="num">01</span> — Projetos</p>
-          <h2 id="titulo-projetos">Projetos</h2>
-          <article class="card">
-            <div class="card__meta">
-              <span class="status-chip status-chip--progress">Em andamento</span>
-              <span>Sprint 2/6</span>
+        <nav aria-label="Seções">
+          <ul class="nav__links">
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#habilidades">Habilidades</a></li>
+            <li><a href="#experiencia">Experiência</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav__actions">
+          <!-- Ícones: Lucide (licença ISC) -->
+          <a class="btn btn--icon" href="{{links.github}}" aria-label="GitHub">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+              />
+              <path d="M9 18c-4.51 2-5-2-7-2" />
+            </svg>
+          </a>
+          <a class="btn btn--icon" href="{{links.linkedin}}" aria-label="LinkedIn">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+              />
+              <rect width="4" height="12" x="2" y="9" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </a>
+          <a class="btn btn--dark nav__cv" href="{{links.cv}}" aria-label="Baixar CV (PDF)">
+            <span class="nav__cv-text">Baixar CV</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M12 15V3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="titulo">
+        <div class="container hero__grid">
+          <div class="flow">
+            <p class="section-label">Análise de Dados · Ciência de Dados · Machine Learning</p>
+            <h1 id="titulo" class="hero__title">
+              Transformo dados brutos em decisões que dá para defender.
+            </h1>
+            <p class="hero__lead">
+              Mestre em Engenharia de Computação pela FURG, com foco em Deep Learning. Construo do
+              pipeline ao dashboard: SQL, modelagem, deploy e a história que os números contam.
+            </p>
+            <p class="btn-row">
+              <a class="btn btn--primary" href="#projetos">Ver projetos</a>
+              <a class="btn btn--secondary" href="#contato">Falar comigo</a>
+            </p>
+            <p class="hero__available">
+              <span class="status-chip status-chip--done">{{availability}}</span>
+            </p>
+          </div>
+
+          <dl class="facts">
+            <div class="facts__item">
+              <dt class="facts__label">Mestrado</dt>
+              <dd class="facts__value">FURG · 2026</dd>
             </div>
-            <h3 class="card__title">
-              <a class="card__link" href="#projetos">AutoMarket Analytics</a>
-            </h3>
-            <p class="card__text">Quanto vale um carro usado, e o que mais pesa no preço?</p>
-            <ul class="card__stack">
-              <li>Python</li>
-              <li>PostgreSQL</li>
-              <li>XGBoost</li>
-            </ul>
-          </article>
+            <div class="facts__item">
+              <dt class="facts__label">Foco</dt>
+              <dd class="facts__value">DL · ML · BI</dd>
+            </div>
+            <div class="facts__item">
+              <dt class="facts__label">Trabalho</dt>
+              <dd class="facts__value">Remoto ou mudança</dd>
+            </div>
+            <div class="facts__item">
+              <dt class="facts__label">Base</dt>
+              <dd class="facts__value">{{location}}</dd>
+            </div>
+          </dl>
         </div>
       </section>
     </main>

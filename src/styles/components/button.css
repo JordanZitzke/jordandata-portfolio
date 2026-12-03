@@ -40,3 +40,31 @@
   flex-wrap: wrap;
   gap: var(--space-3);
 }
+
+.btn--dark {
+  background: var(--color-dark);
+  color: var(--color-surface);
+}
+
+.btn--dark:hover {
+  background: var(--color-accent);
+}
+
+/* Botão só com ícone: quadrado de 44px (alvo de toque mínimo) */
+.btn--icon {
+  width: var(--tap-min);
+  padding-inline: 0;
+  background: transparent;
+  border-color: var(--color-line-2);
+  color: var(--color-ink);
+}
+
+.btn--icon:hover {
+  border-color: var(--color-ink);
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
