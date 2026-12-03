@@ -27,3 +27,13 @@
   background: var(--status-done-bg);
   color: var(--status-done-fg);
 }
+
+/* Chip de trilha (sem bolinha): Ciência de Dados / Análise de Dados */
+.status-chip--neutral {
+  background: var(--color-bg);
+  color: var(--color-ink-2);
+}
+
+.status-chip--neutral::before {
+  display: none;
+}
