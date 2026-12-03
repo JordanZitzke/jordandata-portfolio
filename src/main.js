@@ -5,3 +5,5 @@ import './styles/components/button.css';
 import './styles/components/status-chip.css';
 import './styles/components/section-label.css';
 import './styles/components/card.css';
+import './styles/components/nav.css';
+import './styles/components/hero.css';
