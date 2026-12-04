@@ -1,5 +1,104 @@
 # jordandata.com.br
 
-Portfólio de Análise e Ciência de Dados de Jordan Zitzke Pinho.
+Portfólio de **Análise de Dados e Ciência de Dados** de Jordan Zitzke Pinho, Mestre em Engenharia de Computação (FURG).
 
-🚧 Em construção.
+**Site:** https://jordandata.com.br
+
+O site tem um objetivo: mostrar, em menos de 30 segundos, como cada projeto parte de uma pergunta de negócio e chega a uma recomendação. Cada case segue o roteiro **PACE** (Plan, Analyze, Construct, Execute), e o título de cada gráfico é a conclusão dele.
+
+---
+
+## Stack
+
+| Parte | Ferramenta |
+|---|---|
+| Site | HTML, CSS e JavaScript puros, empacotados com [Vite](https://vite.dev) |
+| Conteúdo | `data/profile.json`, convertido em HTML no build (o site funciona sem JavaScript) |
+| Qualidade | ESLint, Stylelint, Prettier e html-validate; checagem no pre-commit (husky + lint-staged) |
+| CI/CD | GitHub Actions: CI em todo PR; deploy automático no GitHub Pages a cada push na `main` |
+| Hospedagem | GitHub Pages com domínio próprio (DNS no Registro.br) |
+| Fontes | Inter e JetBrains Mono, auto-hospedadas (licença SIL OFL) |
+
+Próximas etapas: gráficos com Observable Plot, animações com GSAP, páginas de case por projeto e projetos puxados automaticamente dos repositórios com o tópico `portfolio`.
+
+---
+
+## Rodar localmente
+
+Requisitos: **Node 22** e **npm**.
+
+```bash
+git clone git@github.com:JordanZitzke/jordandata-portfolio.git
+cd jordandata-portfolio
+npm install        # instala as dependências e ativa o pre-commit
+npm run dev        # abre em http://localhost:5173
+```
+
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor local com recarga automática |
+| `npm run build` | Gera o site final em `dist/` |
+| `npm run preview` | Serve a pasta `dist/` para conferir o build |
+| `npm run lint` | ESLint + Stylelint + html-validate |
+| `npm run format` | Formata tudo com Prettier |
+| `npm run format:check` | Só confere a formatação (é o que o CI roda) |
+
+---
+
+## Estrutura
+
+```
+├── .github/workflows/
+│   ├── ci.yml            # lint + formatação + build em todo PR
+│   └── deploy.yml        # build + publicação no GitHub Pages (push na main)
+├── data/
+│   └── profile.json      # nome, links, habilidades, experiência, publicações, cursos
+├── docs/                 # tutoriais de manutenção
+├── public/               # copiado como está: CNAME, fontes
+├── src/
+│   ├── main.js           # importa os estilos
+│   ├── js/render/        # funções que transformam o profile.json em HTML (no build)
+│   └── styles/
+│       ├── tokens.css    # cores, tipografia e espaçamentos (fonte da verdade)
+│       ├── base.css      # reset, tipografia, container, seções
+│       └── components/   # um arquivo por componente (nav, card, chart...)
+├── index.html            # página única, com marcadores {{campo}} e <!-- render:bloco -->
+└── vite.config.js        # plugin que injeta o profile.json no HTML
+```
+
+### Como o conteúdo chega na página
+
+O `index.html` tem dois tipos de marcador, trocados pelo Vite na hora do build:
+
+- `{{links.github}}` vira o valor do campo no `data/profile.json`;
+- `<!-- render:experience -->` vira uma lista inteira em HTML, gerada em `src/js/render/profile.js`.
+
+Campo vazio aparece no site como `[preencher]` e gera um aviso no terminal durante o build. Assim nenhuma lacuna passa despercebida.
+
+---
+
+## Fluxo de trabalho
+
+1. Criar uma branch a partir da `main`: `feat/…`, `fix/…`, `docs/…` ou `chore/…`.
+2. Commitar seguindo [Conventional Commits](https://www.conventionalcommits.org/pt-br/) (`feat: adiciona card de projeto`). O pre-commit roda lint e Prettier nos arquivos alterados.
+3. Abrir um PR. O CI (**Lint e build**) precisa passar; a `main` é protegida e só aceita merge por PR.
+4. Depois do merge, o deploy publica o site sozinho em poucos minutos.
+
+---
+
+## Documentação
+
+| Tutorial | Quando usar |
+|---|---|
+| [Como adicionar um projeto](docs/como-adicionar-projeto.md) | Novo projeto no portfólio |
+| [Como preencher as lacunas](docs/como-preencher-lacunas.md) | Trocar os `[preencher]` por conteúdo real |
+| [Como atualizar perfil e CV](docs/como-atualizar-perfil-e-cv.md) | Experiência, habilidades, cursos, publicações, CV em PDF |
+| [Deploy e domínio](docs/deploy-e-dominio.md) | Como o site vai ao ar, DNS e o que fazer se algo falhar |
+
+---
+
+## Contato
+
+- E-mail: jordan.zitzke.rs@gmail.com
+- LinkedIn: https://www.linkedin.com/in/jordan-zitzke-13417927b/
+- GitHub: https://github.com/JordanZitzke
