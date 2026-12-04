@@ -68,3 +68,23 @@
   height: 18px;
   flex-shrink: 0;
 }
+
+/* Botões sobre a seção escura de contato */
+.btn--on-dark {
+  background: transparent;
+  border-color: var(--color-line-dark);
+  color: var(--color-on-dark);
+}
+
+.btn--on-dark:hover {
+  border-color: var(--color-on-dark);
+}
+
+.btn--light {
+  background: var(--color-on-dark);
+  color: var(--color-ink);
+}
+
+.btn--light:hover {
+  background: var(--color-surface);
+}

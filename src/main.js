@@ -9,3 +9,6 @@ import './styles/components/nav.css';
 import './styles/components/hero.css';
 import './styles/components/case-model.css';
 import './styles/components/chart.css';
+import './styles/components/skills.css';
+import './styles/components/trajectory.css';
+import './styles/components/contact.css';

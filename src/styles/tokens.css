@@ -16,6 +16,11 @@
   --color-accent-bg: #e8edfb;
   --color-dark: #15171c;
 
+  /* Sobre fundo escuro (contato): aliases, sem cor nova */
+  --color-on-dark: var(--color-bg);
+  --color-on-dark-muted: var(--chart-context);
+  --color-line-dark: var(--color-ink-2);
+
   /* Status */
   --status-progress-bg: #fbefe6;
   --status-progress-fg: #9a3412;
