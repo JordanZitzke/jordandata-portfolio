@@ -49,5 +49,8 @@ function profileData() {
 }
 
 export default defineConfig({
+  // Caminho base do site: "/" no domínio próprio; no deploy, vem do GitHub Pages
+  // (ex.: "/jordandata-portfolio/" enquanto o site está em <usuario>.github.io).
+  base: process.env.BASE_PATH || '/',
   plugins: [profileData()],
 });

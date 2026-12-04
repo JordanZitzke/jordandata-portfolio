@@ -1,0 +1,68 @@
+# Deploy: a cada push na main, gera o site e publica no GitHub Pages.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  # Botão "Run workflow" na aba Actions, para publicar à mão
+  workflow_dispatch:
+
+# Só um deploy por vez; um novo espera o anterior terminar (não cancela no meio).
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+# Permissões mínimas: ler o código e publicar no Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Instalar o Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Ler configuração do Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Build (Vite)
+        run: npm run build
+        env:
+          # "/jordandata-portfolio/" no endereço do GitHub; vazio com domínio próprio
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+
+      - name: Empacotar o site (pasta dist)
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: Publicar
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
