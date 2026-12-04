@@ -1,0 +1,58 @@
+/* Seção de contato (escura) + rodapé */
+.contact {
+  background: var(--color-dark);
+  border-top: 0;
+  color: var(--color-on-dark);
+}
+
+.contact__title {
+  max-width: 16ch;
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tighter);
+}
+
+.contact__email {
+  color: var(--color-on-dark);
+  font-size: var(--fs-20);
+  text-decoration-color: var(--color-line-dark);
+  overflow-wrap: anywhere;
+}
+
+.contact__email:hover {
+  text-decoration-color: var(--color-on-dark);
+}
+
+.contact .btn-row {
+  --flow-space: var(--space-8);
+}
+
+.contact :focus-visible,
+.footer :focus-visible {
+  outline-color: var(--color-on-dark);
+}
+
+.footer {
+  padding-block: var(--space-8);
+  background: var(--color-dark);
+  color: var(--color-on-dark-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-13);
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  justify-content: space-between;
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-line-dark);
+}
+
+.footer a {
+  color: inherit;
+}
+
+.footer a:hover {
+  color: var(--color-on-dark);
+}

@@ -7,6 +7,90 @@
   "links": {
     "github": "https://github.com/JordanZitzke",
     "linkedin": "https://www.linkedin.com/in/jordan-zitzke-13417927b/",
-    "cv": "https://drive.google.com/file/d/1kX2ZzxypotdcNF8Pei8RoYE48WjWswjm/view?usp=sharing"
-  }
+    "cv": "https://drive.google.com/file/d/1kX2ZzxypotdcNF8Pei8RoYE48WjWswjm/view?usp=sharing",
+    "siteRepo": "https://github.com/JordanZitzke/jordandata-portfolio"
+  },
+  "skills": [
+    {
+      "group": "Dados & análise",
+      "items": ["Python", "SQL", "MySQL", "Pandas", "NumPy"]
+    },
+    {
+      "group": "Machine & Deep Learning",
+      "items": [
+        "TensorFlow",
+        "Keras",
+        "Scikit-learn",
+        "Hugging Face",
+        "CNNs",
+        "NLP",
+        "Transformers",
+        "Seq2Seq",
+        "Fine-tuning"
+      ]
+    },
+    {
+      "group": "Engenharia & ferramentas",
+      "items": [
+        "Linux",
+        "Git",
+        "Docker",
+        "AWS",
+        "APIs",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Jira",
+        "Scrum"
+      ]
+    },
+    {
+      "group": "Visualização & comunicação",
+      "items": ["Power BI", "LaTeX", "Artigos científicos (IEEE)", "Inglês avançado"]
+    }
+  ],
+  "experience": [
+    {
+      "period": "2024 — atual",
+      "title": "Pesquisador e Desenvolvedor em Deep Learning",
+      "org": "Combi-Lab",
+      "text": "3 arquiteturas de CNN multicanal em TensorFlow/Keras, com PCC 0,77 em benchmark público e variância de convergência até 62% menor que o baseline (40 treinos independentes, Welch t-test e Cohen's d)."
+    },
+    {
+      "period": "2023 — 2024",
+      "title": "Desenvolvedor Python e NLP (estágio)",
+      "org": "INFOEDUC",
+      "text": "Pipeline que transformou 520 mil sentenças brutas em 92 mil pares bilíngues e modelo T5 para tradução Português→Libras com 75,32% de BLEU. O trabalho rendeu 2 artigos na IEEE."
+    },
+    {
+      "period": "2022 — 2024",
+      "title": "Desenvolvedor Python",
+      "org": "iTec – FBOT",
+      "text": "Navegação autônoma de robô móvel em Python/MicroPython. A nova calibragem dos sensores eliminou as falhas que impediam o robô de completar o percurso."
+    }
+  ],
+  "education": [
+    {
+      "period": "2024 — 2026",
+      "title": "Mestrado em Engenharia de Computação",
+      "org": "FURG",
+      "text": "Deep Learning aplicado à predição de afinidade proteína-ligante (OnionNet)."
+    },
+    {
+      "period": "— 2024",
+      "title": "Bacharelado em Engenharia de Computação",
+      "org": "FURG",
+      "text": ""
+    }
+  ],
+  "publications": [
+    { "title": "", "venue": "IEEE", "year": "", "url": "" },
+    { "title": "", "venue": "IEEE", "year": "", "url": "" }
+  ],
+  "certifications": [
+    { "name": "Introduction to AI", "issuer": "Google", "year": "", "url": "" },
+    { "name": "Deep Learning", "issuer": "NVIDIA DLI", "year": "", "url": "" },
+    { "name": "Python Programming", "issuer": "University of Michigan", "year": "", "url": "" },
+    { "name": "AWS", "issuer": "Treina Brasil", "year": "", "url": "" }
+  ]
 }

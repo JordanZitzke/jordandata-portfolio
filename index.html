@@ -388,7 +388,73 @@
           </div>
         </div>
       </section>
+
+      <section id="habilidades" class="section section--surface" aria-labelledby="titulo-hab">
+        <div class="container">
+          <header class="section-head">
+            <p class="section-label"><span class="num">03</span> — Habilidades</p>
+            <h2 id="titulo-hab">Ferramentas que já usei em pesquisa e trabalho.</h2>
+          </header>
+          <!-- render:skills -->
+        </div>
+      </section>
+
+      <section id="experiencia" class="section" aria-labelledby="titulo-exp">
+        <div class="container">
+          <header class="section-head">
+            <p class="section-label"><span class="num">04</span> — Experiência &amp; formação</p>
+            <h2 id="titulo-exp">Trajetória</h2>
+          </header>
+
+          <div class="trajectory">
+            <section aria-labelledby="titulo-exp-trab">
+              <h3 id="titulo-exp-trab" class="trajectory__title">Experiência</h3>
+              <!-- render:experience -->
+            </section>
+
+            <section aria-labelledby="titulo-exp-form">
+              <h3 id="titulo-exp-form" class="trajectory__title">Formação</h3>
+              <!-- render:education -->
+            </section>
+
+            <section aria-labelledby="titulo-exp-pub">
+              <h3 id="titulo-exp-pub" class="trajectory__title">Publicações</h3>
+              <!-- render:publications -->
+            </section>
+
+            <details class="disclosure">
+              <summary class="btn btn--secondary">Certificações e cursos</summary>
+              <!-- render:certifications -->
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato" class="section contact" aria-labelledby="titulo-contato">
+        <div class="container flow">
+          <h2 id="titulo-contato" class="contact__title">
+            Tem um problema que os dados podem responder?
+          </h2>
+          <p>
+            <a class="contact__email" href="mailto:{{email}}">{{email}}</a>
+          </p>
+          <p class="btn-row">
+            <a class="btn btn--on-dark" href="{{links.github}}">GitHub</a>
+            <a class="btn btn--on-dark" href="{{links.linkedin}}">LinkedIn</a>
+            <a class="btn btn--light" href="{{links.cv}}">Baixar CV (PDF)</a>
+          </p>
+        </div>
+      </section>
     </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__inner">
+          <p>© {{year}} {{name}}</p>
+          <p>Feito com HTML, CSS e JS · <a href="{{links.siteRepo}}">código no GitHub</a></p>
+        </div>
+      </div>
+    </footer>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

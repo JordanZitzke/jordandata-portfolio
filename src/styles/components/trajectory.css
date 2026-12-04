@@ -1,0 +1,104 @@
+.trajectory {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.trajectory__title {
+  margin-bottom: var(--space-4);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+/* Linha do tempo: período à esquerda, descrição à direita */
+.timeline {
+  padding: 0;
+  list-style: none;
+  border-top: var(--border);
+}
+
+.timeline__item {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-6);
+  padding-block: var(--space-6);
+  border-bottom: var(--border);
+}
+
+.timeline__period {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-13);
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline__title {
+  font-size: var(--fs-17);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+}
+
+.timeline__text {
+  max-width: 75ch;
+  margin-top: var(--space-1);
+  color: var(--color-ink-2);
+  font-size: var(--fs-15);
+}
+
+/* Listas curtas: publicações e certificações */
+.refs {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.refs li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  align-items: baseline;
+}
+
+.refs__name {
+  font-weight: var(--fw-medium);
+}
+
+.refs__meta {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-13);
+}
+
+/* Botão que abre a lista de certificações (funciona sem JS) */
+.disclosure summary {
+  width: fit-content;
+  list-style: none;
+}
+
+.disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure summary::after {
+  content: '+';
+  font-family: var(--font-mono);
+}
+
+.disclosure[open] summary::after {
+  content: '−';
+}
+
+.disclosure .refs {
+  margin-top: var(--space-6);
+}
+
+@media (width < 768px) {
+  .timeline__item {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+}
