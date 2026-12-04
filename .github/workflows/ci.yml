@@ -1,0 +1,49 @@
+# CI: checa todo PR e todo push na main (lint + formatação + HTML + build).
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore: ['**.md']
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  # Botão "Run workflow" na aba Actions, para rodar à mão
+  workflow_dispatch:
+
+# Um push novo no mesmo PR cancela a execução anterior (economiza minutos).
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# O workflow só lê o código; não pode escrever nada no repositório.
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint e build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Instalar o Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Lint (ESLint, Stylelint, html-validate)
+        run: npm run lint
+
+      - name: Formatação (Prettier)
+        run: npm run format:check
+
+      - name: Build (Vite)
+        run: npm run build
