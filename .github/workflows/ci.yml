@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths-ignore: ['**.md']
   push:
-    branches: [main, chore/ci-workflow]
+    branches: [main]
     paths-ignore: ['**.md']
 
 # Um push novo no mesmo PR cancela a execução anterior (economiza minutos).
