@@ -80,17 +80,83 @@
       "period": "— 2024",
       "title": "Bacharelado em Engenharia de Computação",
       "org": "FURG",
-      "text": ""
+      "text": "TCC: NLP como solução para auxílio da comunidade surda."
     }
   ],
   "publications": [
-    { "title": "", "venue": "IEEE", "year": "", "url": "" },
-    { "title": "", "venue": "IEEE", "year": "", "url": "" }
+    {
+      "title": "Improving Translation from Portuguese to Brazilian Sign Language with Speech-to-Text Integration Through Natural Language Processing",
+      "venue": "IEEE Frontiers in Education Conference (FIE)",
+      "year": "2024",
+      "url": "https://doi.org/10.1109/FIE61694.2024.10892852"
+    },
+    {
+      "title": "Enhancing Education for Deaf People: A Systematic Review of NLP Strategies for Automatic Translation From Portuguese to Brazilian Sign Language",
+      "venue": "IEEE Frontiers in Education Conference (FIE)",
+      "year": "2024",
+      "url": "https://doi.org/10.1109/FIE61694.2024.10892982"
+    }
   ],
   "certifications": [
-    { "name": "Introduction to AI", "issuer": "Google", "year": "", "url": "" },
-    { "name": "Deep Learning", "issuer": "NVIDIA DLI", "year": "", "url": "" },
-    { "name": "Python Programming", "issuer": "University of Michigan", "year": "", "url": "" },
-    { "name": "AWS", "issuer": "Treina Brasil", "year": "", "url": "" }
+    {
+      "name": "Foundations of Data Science",
+      "issuer": "Google · Coursera",
+      "year": "2026",
+      "url": "https://coursera.org/verify/QUANU7PTA4MY"
+    },
+    {
+      "name": "Fundamentals of Deep Learning",
+      "issuer": "NVIDIA DLI",
+      "year": "2026",
+      "url": "https://learn.nvidia.com/certificates?id=sHka8zwaSeSaBsFejyyZeg"
+    },
+    {
+      "name": "Introduction to AI",
+      "issuer": "Google · Coursera",
+      "year": "2026",
+      "url": "https://coursera.org/verify/1K8ZB3CHRYT0"
+    },
+    {
+      "name": "Fundamentos de Nuvem",
+      "issuer": "AWS Treina Brasil",
+      "year": "2026",
+      "url": ""
+    },
+    {
+      "name": "Proficiência em leitura de textos em inglês (pós-graduação)",
+      "issuer": "FURG",
+      "year": "2025",
+      "url": ""
+    },
+    {
+      "name": "Introdução à Programação para Bioinformática com Python",
+      "issuer": "Udemy",
+      "year": "2024",
+      "url": "https://ude.my/UC-d26c9e09-7806-4a02-a7db-407acbe654fc"
+    },
+    {
+      "name": "Python & MySQL",
+      "issuer": "Udemy",
+      "year": "2024",
+      "url": "https://ude.my/UC-45de10d2-e8c5-414c-9cf2-35800d67cb6b"
+    },
+    {
+      "name": "Programação em Python do básico ao avançado",
+      "issuer": "Udemy",
+      "year": "2024",
+      "url": "https://ude.my/UC-ed825528-1089-4ed2-9042-55f8416d4c79"
+    },
+    {
+      "name": "Capacitação 4.0 (EMBRAPII)",
+      "issuer": "iTec/FURG",
+      "year": "2024",
+      "url": ""
+    },
+    {
+      "name": "Programming for Everybody (Getting Started with Python)",
+      "issuer": "University of Michigan · Coursera",
+      "year": "2021",
+      "url": "https://coursera.org/verify/R4LHJFVWR227"
+    }
   ]
 }
