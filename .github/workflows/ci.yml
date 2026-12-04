@@ -2,9 +2,9 @@
 name: CI
 
 on:
+  # Todo PR roda o CI (inclusive só de .md): o check "Lint e build" é obrigatório na main.
   pull_request:
     branches: [main]
-    paths-ignore: ['**.md']
   push:
     branches: [main]
     paths-ignore: ['**.md']
