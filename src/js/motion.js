@@ -9,7 +9,7 @@
  * - Gráficos: barras crescem e linhas desenham ao aparecer (≤ 1s).
  * - Melhoria progressiva: sem JS, o conteúdo já está visível. Com
  *   prefers-reduced-motion: reduce, nada é animado.
- * - Este módulo (e o GSAP) só é baixado depois do "load" da página (ver main.js),
+ * - Este módulo (e o GSAP) só é baixado na primeira interação (ver main.js),
  *   então o que já está na tela nessa hora não é animado.
  */
 
@@ -98,7 +98,14 @@ function drawCharts(scope, tl, at) {
 }
 
 /** Já está na tela quando o GSAP chega? Então não anima (evita piscar o que já foi lido). */
-const alreadySeen = (el) => el.getBoundingClientRect().top < window.innerHeight;
+// Medido uma vez só, antes de qualquer mudança no DOM (evita recalcular o layout várias vezes)
+let seen = new Set();
+const alreadySeen = (el) => seen.has(el);
+
+function measureSeen() {
+  const all = document.querySelectorAll('main .section, .case-body > *, .chart');
+  seen = new Set([...all].filter((el) => el.getBoundingClientRect().top < window.innerHeight));
+}
 
 function sections() {
   document.querySelectorAll('main .section').forEach((section) => {
@@ -148,6 +155,7 @@ function charts() {
 export function initMotion() {
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
+    measureSeen();
     sections();
     caseBody();
     charts();
