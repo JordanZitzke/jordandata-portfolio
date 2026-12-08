@@ -8,13 +8,19 @@
       name="description"
       content="Portfólio de Jordan Zitzke Pinho: projetos de Análise de Dados, Ciência de Dados e Machine Learning, do pipeline ao dashboard."
     />
-    <link
-      rel="preload"
-      href="/fonts/Inter-Regular.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
+    <link rel="canonical" href="{{siteUrl}}/" />
+    <meta property="og:type" content="profile" />
+    <meta
+      property="og:title"
+      content="Jordan Pinho — Análise de Dados, Ciência de Dados e Machine Learning"
     />
+    <meta
+      property="og:description"
+      content="Projetos de Análise de Dados, Ciência de Dados e Machine Learning, do pipeline ao dashboard."
+    />
+    <meta property="og:url" content="{{siteUrl}}/" />
+    <!-- include:head -->
+    <!-- render:personJsonLd -->
   </head>
   <body>
     <!-- include:header -->
@@ -118,55 +124,56 @@
                 </p>
               </figcaption>
 
-              <ul
-                class="bars"
-                style="--max: 0.31"
+              <div
+                class="chart__plot"
                 role="img"
                 aria-label="Gráfico de barras com dados ilustrativos: Quilometragem 0,31; Ano do modelo 0,23; Marca 0,17; Potência 0,12; Combustível 0,09; Câmbio 0,05."
               >
-                <li class="bars__row bars__row--highlight">
-                  <span>Quilometragem</span>
-                  <span class="bars__track">
-                    <span class="bars__bar" style="--v: 0.31"></span>
-                    <span class="bars__value">0,31</span>
-                  </span>
-                </li>
-                <li class="bars__row">
-                  <span>Ano do modelo</span>
-                  <span class="bars__track">
-                    <span class="bars__bar" style="--v: 0.23"></span>
-                    <span class="bars__value">0,23</span>
-                  </span>
-                </li>
-                <li class="bars__row">
-                  <span>Marca</span>
-                  <span class="bars__track">
-                    <span class="bars__bar" style="--v: 0.17"></span>
-                    <span class="bars__value">0,17</span>
-                  </span>
-                </li>
-                <li class="bars__row">
-                  <span>Potência</span>
-                  <span class="bars__track">
-                    <span class="bars__bar" style="--v: 0.12"></span>
-                    <span class="bars__value">0,12</span>
-                  </span>
-                </li>
-                <li class="bars__row">
-                  <span>Combustível</span>
-                  <span class="bars__track">
-                    <span class="bars__bar" style="--v: 0.09"></span>
-                    <span class="bars__value">0,09</span>
-                  </span>
-                </li>
-                <li class="bars__row">
-                  <span>Câmbio</span>
-                  <span class="bars__track">
-                    <span class="bars__bar" style="--v: 0.05"></span>
-                    <span class="bars__value">0,05</span>
-                  </span>
-                </li>
-              </ul>
+                <ul class="bars" style="--max: 0.31">
+                  <li class="bars__row bars__row--highlight">
+                    <span>Quilometragem</span>
+                    <span class="bars__track">
+                      <span class="bars__bar" style="--v: 0.31"></span>
+                      <span class="bars__value">0,31</span>
+                    </span>
+                  </li>
+                  <li class="bars__row">
+                    <span>Ano do modelo</span>
+                    <span class="bars__track">
+                      <span class="bars__bar" style="--v: 0.23"></span>
+                      <span class="bars__value">0,23</span>
+                    </span>
+                  </li>
+                  <li class="bars__row">
+                    <span>Marca</span>
+                    <span class="bars__track">
+                      <span class="bars__bar" style="--v: 0.17"></span>
+                      <span class="bars__value">0,17</span>
+                    </span>
+                  </li>
+                  <li class="bars__row">
+                    <span>Potência</span>
+                    <span class="bars__track">
+                      <span class="bars__bar" style="--v: 0.12"></span>
+                      <span class="bars__value">0,12</span>
+                    </span>
+                  </li>
+                  <li class="bars__row">
+                    <span>Combustível</span>
+                    <span class="bars__track">
+                      <span class="bars__bar" style="--v: 0.09"></span>
+                      <span class="bars__value">0,09</span>
+                    </span>
+                  </li>
+                  <li class="bars__row">
+                    <span>Câmbio</span>
+                    <span class="bars__track">
+                      <span class="bars__bar" style="--v: 0.05"></span>
+                      <span class="bars__value">0,05</span>
+                    </span>
+                  </li>
+                </ul>
+              </div>
 
               <p class="chart__note">
                 <strong>Recomendação:</strong> [o que o negócio deve fazer com isso, em uma ou duas

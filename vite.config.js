@@ -44,6 +44,37 @@ function siteData() {
         server.ws.send({ type: 'full-reload' });
       });
     },
+    // sitemap.xml e robots.txt com as páginas reais (home + um case por projeto)
+    generateBundle() {
+      const { siteUrl = '' } = readJson(paths.profile);
+      const site = siteUrl.replace(/\/$/, '');
+      const pages = [
+        { loc: `${site}/` },
+        ...readProjects().map((p) => ({ loc: `${site}/projetos/${p.slug}/`, lastmod: p.updated })),
+      ];
+      const urls = pages
+        .map(({ loc, lastmod }) =>
+          [
+            '  <url>',
+            `    <loc>${escapeHtml(loc)}</loc>`,
+            /^\d{4}-\d{2}-\d{2}$/.test(lastmod ?? '') ? `    <lastmod>${lastmod}</lastmod>` : '',
+            '  </url>',
+          ]
+            .filter(Boolean)
+            .join('\n'),
+        )
+        .join('\n');
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+      });
+      this.emitFile({
+        type: 'asset',
+        fileName: 'robots.txt',
+        source: `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`,
+      });
+    },
     transformIndexHtml: {
       order: 'pre',
       handler(html) {

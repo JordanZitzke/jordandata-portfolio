@@ -14,9 +14,20 @@ import './styles/components/skills.css';
 import './styles/components/trajectory.css';
 import './styles/components/contact.css';
 import './styles/components/case.css';
+import './styles/components/motion.css';
 
 import { initProjectFilter } from './js/project-filter.js';
-import { initMotion } from './js/motion.js';
 
 initProjectFilter();
-initMotion();
+
+// Animações das seções (GSAP, ~45 KB): só animam o que o visitante ainda vai rolar até ver.
+// Por isso o GSAP só é baixado na primeira interação (scroll, toque, tecla). Quem só lê o topo
+// não gasta nada, e a página fica livre logo de cara. A abertura é em CSS (motion.css).
+if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const events = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'];
+  const start = () => {
+    events.forEach((name) => window.removeEventListener(name, start));
+    import('./js/motion.js').then((m) => m.initMotion());
+  };
+  events.forEach((name) => window.addEventListener(name, start, { passive: true }));
+}

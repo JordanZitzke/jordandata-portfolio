@@ -2,13 +2,15 @@
  * Animações do site (GSAP + ScrollTrigger). Tudo de animação fica aqui.
  *
  * Regras (CLAUDE.md, seção Animações, opção D do mockup):
- * - Abertura: título e texto sobem com fade (y: 24, 0,8s, power3.out, stagger 0,08).
+ * - Abertura: em CSS (src/styles/components/motion.css), para não atrasar o LCP.
  * - Seções, ao entrar na tela (top 80%, uma vez só): label com fade (0,5s) →
  *   título sobe de dentro de uma máscara (yPercent: 105, 0,9s, sem fade) →
  *   cards/linhas em cascata (y: 24, stagger 0,08).
  * - Gráficos: barras crescem e linhas desenham ao aparecer (≤ 1s).
  * - Melhoria progressiva: sem JS, o conteúdo já está visível. Com
  *   prefers-reduced-motion: reduce, nada é animado.
+ * - Este módulo (e o GSAP) só é baixado na primeira interação (ver main.js),
+ *   então o que já está na tela nessa hora não é animado.
  */
 
 import { gsap } from 'gsap';
@@ -95,17 +97,19 @@ function drawCharts(scope, tl, at) {
   });
 }
 
-function intro() {
-  const hero = document.querySelector('.hero, .case-hero');
-  if (!hero) return;
-  const parts = hero.querySelectorAll(
-    '.section-label, h1, .hero__lead, .btn-row, .hero__available, .facts, .case-back, .case-hero__question, .card__meta, .card__stack',
-  );
-  gsap.from(parts, { y: 24, opacity: 0, duration: 0.8, ease: EASE, stagger: 0.08 });
+/** Já está na tela quando o GSAP chega? Então não anima (evita piscar o que já foi lido). */
+// Medido uma vez só, antes de qualquer mudança no DOM (evita recalcular o layout várias vezes)
+let seen = new Set();
+const alreadySeen = (el) => seen.has(el);
+
+function measureSeen() {
+  const all = document.querySelectorAll('main .section, .case-body > *, .chart');
+  seen = new Set([...all].filter((el) => el.getBoundingClientRect().top < window.innerHeight));
 }
 
 function sections() {
   document.querySelectorAll('main .section').forEach((section) => {
+    if (alreadySeen(section)) return;
     const label = section.querySelector('.section-label');
     const title = section.querySelector('.section-head h2, .contact__title');
     const items = [...section.querySelectorAll(ITEMS)].filter((el) => !el.closest('.case-body'));
@@ -128,7 +132,7 @@ function sections() {
 
 /** Texto do case: cada bloco entra quando chega na tela (o texto pode ser longo). */
 function caseBody() {
-  const blocks = document.querySelectorAll('.case-body > *');
+  const blocks = [...document.querySelectorAll('.case-body > *')].filter((el) => !alreadySeen(el));
   if (!blocks.length) return;
   gsap.set(blocks, { y: 24, opacity: 0 });
   ScrollTrigger.batch(blocks, {
@@ -142,6 +146,7 @@ function caseBody() {
 /** Cada gráfico se desenha quando aparece. */
 function charts() {
   document.querySelectorAll('.chart').forEach((chart) => {
+    if (alreadySeen(chart)) return;
     const tl = gsap.timeline({ scrollTrigger: { trigger: chart, start: 'top 75%', once: true } });
     drawCharts(chart, tl, 0.3);
   });
@@ -150,7 +155,7 @@ function charts() {
 export function initMotion() {
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    intro();
+    measureSeen();
     sections();
     caseBody();
     charts();

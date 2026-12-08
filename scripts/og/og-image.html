@@ -1,0 +1,105 @@
+<!doctype html>
+<!--
+  Fonte da imagem de compartilhamento (public/og-image.png, 1200 × 630).
+  Para gerar de novo (Chrome instalado), na raiz do projeto:
+  google-chrome --headless=new --hide-scrollbars --window-size=1200,630 \
+    --screenshot=public/og-image.png "file://$PWD/scripts/og/og-image.html"
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>og-image</title>
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 400;
+        src: url('../../public/fonts/Inter-Regular.woff2');
+      }
+      @font-face {
+        font-family: Inter;
+        font-weight: 600;
+        src: url('../../public/fonts/Inter-SemiBold.woff2');
+      }
+      @font-face {
+        font-family: Inter;
+        font-weight: 700;
+        src: url('../../public/fonts/Inter-Bold.woff2');
+      }
+      @font-face {
+        font-family: 'JetBrains Mono';
+        font-weight: 500;
+        src: url('../../public/fonts/JetBrainsMono-Medium.woff2');
+      }
+      /* Cores = tokens do site (src/styles/tokens.css) */
+      * {
+        margin: 0;
+        box-sizing: border-box;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        padding: 72px 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: #f6f5f1;
+        color: #15171c;
+        font-family: Inter, sans-serif;
+        border-bottom: 12px solid #2147c7;
+      }
+      .logo {
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .logo span {
+        color: #2147c7;
+      }
+      .label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 20px;
+        font-weight: 500;
+        color: #5b5f68;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin-top: 20px;
+        max-width: 16ch;
+        font-size: 64px;
+        line-height: 1.05;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+      }
+      .name {
+        font-size: 26px;
+        color: #3e424a;
+      }
+      .name strong {
+        color: #15171c;
+        font-weight: 600;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .url {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 22px;
+        color: #2147c7;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="logo">jordan<span>data</span></p>
+    <div>
+      <p class="label">Análise de Dados · Ciência de Dados · ML</p>
+      <h1>Transformo dados brutos em decisões que dá para defender.</h1>
+    </div>
+    <div class="row">
+      <p class="name"><strong>Jordan Zitzke Pinho</strong> · Mestre em Engenharia de Computação</p>
+      <p class="url">jordandata.com.br</p>
+    </div>
+  </body>
+</html>
