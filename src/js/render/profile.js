@@ -81,6 +81,42 @@ function certifications(profile) {
   return `<ul class="refs">${items.join('')}</ul>`;
 }
 
+/** Dados estruturados (schema.org Person) para buscadores. Só usa o que está no profile.json. */
+function personJsonLd(profile) {
+  const knowsAbout = (profile.skills ?? []).flatMap((g) => g.items ?? []);
+  const schools = [...new Set((profile.education ?? []).map((e) => e.org).filter(Boolean))];
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: profile.name,
+    url: profile.siteUrl,
+    email: profile.email ? `mailto:${profile.email}` : undefined,
+    sameAs: [profile.links?.github, profile.links?.linkedin].filter(Boolean),
+    address: profile.location
+      ? { '@type': 'PostalAddress', addressLocality: profile.location, addressCountry: 'BR' }
+      : undefined,
+    alumniOf: schools.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+    knowsAbout,
+  };
+  // "<" escapado: o JSON não consegue fechar a tag <script> por acidente
+  const json = JSON.stringify(data).replaceAll('<', '\\u003c');
+  return `<script type="application/ld+json">${json}</script>`;
+}
+
+/**
+ * Contador de visitas GoatCounter (sem cookies). Só entra se
+ * "analytics.goatcounter" do profile.json tiver o código do site (ex.: "jordandata").
+ */
+function analytics(profile) {
+  const code = profile.analytics?.goatcounter;
+  if (!code) return '';
+  if (!/^[a-z0-9-]+$/.test(code)) {
+    console.warn('[profile] "analytics.goatcounter" deve ser só o código (ex.: jordandata)');
+    return '';
+  }
+  return `<script data-goatcounter="https://${code}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`;
+}
+
 /** Blocos disponíveis para <!-- render:nome --> no index.html */
 export const renderers = {
   skills,
@@ -88,4 +124,6 @@ export const renderers = {
   education: (profile) => timeline(profile, 'education'),
   publications,
   certifications,
+  personJsonLd,
+  analytics,
 };

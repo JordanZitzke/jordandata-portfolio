@@ -16,7 +16,9 @@ O site tem um objetivo: mostrar, em menos de 30 segundos, como cada projeto part
 | Conteúdo | `data/profile.json` e `data/projects.local.json`, convertidos em HTML no build (o site funciona sem JavaScript) |
 | Gráficos | [Observable Plot](https://observablehq.com/plot/) no build (com jsdom): o SVG sai pronto no HTML, sem JS extra no navegador |
 | Animações | [GSAP](https://gsap.com) + ScrollTrigger em `src/js/motion.js`: revelam o conteúdo ao rolar, uma vez só; desligadas com `prefers-reduced-motion` e sem JS o conteúdo aparece normalmente |
-| Qualidade | ESLint, Stylelint, Prettier e html-validate; checagem no pre-commit (husky + lint-staged) |
+| Qualidade | ESLint, Stylelint, Prettier e html-validate; checagem no pre-commit (husky + lint-staged); Lighthouse CI em todo PR (acessibilidade 100, SEO 100, boas práticas ≥ 95, desempenho ≥ 95) |
+| SEO | Meta tags e Open Graph por página, imagem de compartilhamento (`public/og-image.png`, fonte em `scripts/og/`), dados estruturados `Person`, `sitemap.xml` e `robots.txt` gerados no build |
+| Analytics | [GoatCounter](https://www.goatcounter.com) (sem cookies), ligado só quando `analytics.goatcounter` do `profile.json` tem o código do site |
 | CI/CD | GitHub Actions: CI em todo PR; deploy no GitHub Pages a cada push na `main`, uma vez por dia e manual, trazendo antes os projetos dos repositórios com o tópico `portfolio` |
 | Hospedagem | GitHub Pages com domínio próprio (DNS no Registro.br) |
 | Fontes | Inter e JetBrains Mono, auto-hospedadas (licença SIL OFL) |
