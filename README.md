@@ -20,7 +20,7 @@ O site tem um objetivo: mostrar, em menos de 30 segundos, como cada projeto part
 | Hospedagem | GitHub Pages com domínio próprio (DNS no Registro.br) |
 | Fontes | Inter e JetBrains Mono, auto-hospedadas (licença SIL OFL) |
 
-Próximas etapas: animações com GSAP, páginas de case por projeto e projetos puxados automaticamente dos repositórios com o tópico `portfolio`.
+Próximas etapas: animações com GSAP e projetos puxados automaticamente dos repositórios com o tópico `portfolio`.
 
 ---
 
@@ -40,7 +40,8 @@ npm run dev        # abre em http://localhost:5173
 | `npm run dev` | Servidor local com recarga automática |
 | `npm run build` | Gera o site final em `dist/` |
 | `npm run preview` | Serve a pasta `dist/` para conferir o build |
-| `npm run lint` | ESLint + Stylelint + html-validate |
+| `npm run lint` | ESLint + Stylelint + html-validate (home e páginas de case) |
+| `npm run cases` | Gera as páginas de case em `projetos/` (o dev e o build já fazem isso sozinhos) |
 | `npm run format` | Formata tudo com Prettier |
 | `npm run format:check` | Só confere a formatação (é o que o CI roda) |
 
@@ -55,24 +56,28 @@ npm run dev        # abre em http://localhost:5173
 ├── data/
 │   ├── profile.json      # nome, links, habilidades, experiência, publicações, cursos
 │   ├── projects.local.json # projetos (cards), validados no build
-│   └── projects/<slug>/    # CSVs de cada projeto (miniatura do card)
+│   └── projects/<slug>/    # case.pt.md + charts/*.csv de cada projeto
 ├── docs/                 # tutoriais de manutenção
 ├── public/               # copiado como está: CNAME, fontes
+├── scripts/
+│   └── build-cases.mjs   # gera projetos/<slug>/index.html (pasta ignorada pelo git)
 ├── src/
 │   ├── main.js           # importa os estilos
-│   ├── js/render/        # funções que transformam os JSONs em HTML (no build)
+│   ├── js/render/        # funções que transformam os JSONs em HTML (no build): perfil, cards, case, gráficos
+│   ├── templates/        # case.html + partials/ (nav, contato, rodapé compartilhados)
 │   └── styles/
 │       ├── tokens.css    # cores, tipografia e espaçamentos (fonte da verdade)
 │       ├── base.css      # reset, tipografia, container, seções
 │       └── components/   # um arquivo por componente (nav, card, chart...)
-├── index.html            # página única, com marcadores {{campo}} e <!-- render:bloco -->
+├── index.html            # home, com marcadores {{campo}}, <!-- render:bloco --> e <!-- include:parte -->
 └── vite.config.js        # plugin que injeta os JSONs no HTML
 ```
 
 ### Como o conteúdo chega na página
 
-O `index.html` tem dois tipos de marcador, trocados pelo Vite na hora do build:
+As páginas têm três tipos de marcador, trocados pelo Vite na hora do build:
 
+- `<!-- include:header -->` vira o arquivo `src/templates/partials/header.html` (nav, contato e rodapé são os mesmos em todas as páginas);
 - `{{links.github}}` vira o valor do campo no `data/profile.json`;
 - `<!-- render:experience -->` vira uma lista inteira em HTML, gerada em `src/js/render/profile.js`.
 

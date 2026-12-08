@@ -83,6 +83,7 @@
 
 .card__actions a {
   display: inline-flex;
+  gap: var(--space-1);
   align-items: center;
   min-height: var(--tap-min);
   color: var(--color-ink);

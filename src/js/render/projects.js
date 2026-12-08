@@ -8,12 +8,12 @@ import { escapeHtml, PLACEHOLDER } from './profile.js';
 import { join } from 'node:path';
 import { plotCover } from './cover.js';
 
-const TRACKS = {
+export const TRACKS = {
   analytics: 'Análise de Dados',
   'data-science': 'Ciência de Dados',
 };
 
-const STATUS = {
+export const STATUS = {
   'in-progress': { label: 'Em andamento', modifier: 'progress' },
   done: { label: 'Concluído', modifier: 'done' },
 };
@@ -26,6 +26,10 @@ export function validateProject(project) {
 
   const errors = REQUIRED.filter((key) => !project[key]).map((key) => `falta "${key}"`);
 
+  // O slug vira nome de pasta e URL: só minúsculas, números e hífen
+  if (project.slug && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(project.slug)) {
+    errors.push('"slug" deve ter só letras minúsculas, números e hífen (ex.: meu-projeto)');
+  }
   if (project.track && !TRACKS[project.track]) {
     errors.push(`"track" deve ser ${Object.keys(TRACKS).join(' ou ')}`);
   }
@@ -97,11 +101,18 @@ function cover(project, dataDir) {
     </div>`;
 }
 
-function finding(project) {
-  if (project.finding) return escapeHtml(project.finding);
-  // Regra do CLAUDE.md: sem achado, projeto em andamento mostra "[em andamento]"
+/** Caminho da página do case (o Vite troca %BASE_URL% pelo caminho base do site). */
+export const caseUrl = (project) => `%BASE_URL%projetos/${encodeURIComponent(project.slug)}/`;
+
+/**
+ * Texto de "finding"/"recommendation" ou o marcador de pendência.
+ * Regra do CLAUDE.md: vazio em projeto em andamento mostra "[em andamento]";
+ * vazio em projeto concluído mostra "[preencher]" (e avisa, se warn = true).
+ */
+export function fieldOrPending(project, key, warn = true) {
+  if (project[key]) return escapeHtml(project[key]);
   if (project.status === 'in-progress') return '[em andamento]';
-  console.warn(`[projetos] "${project.slug}" está concluído, mas sem "finding"`);
+  if (warn) console.warn(`[projetos] "${project.slug}" está concluído, mas sem "${key}"`);
   return PLACEHOLDER;
 }
 
@@ -123,8 +134,12 @@ function card(project, dataDir) {
         </div>
         <h3 class="card__title">${escapeHtml(project.title)}</h3>
         <p class="card__text">${text}</p>
-        <p class="card__finding"><strong>Achado principal:</strong> ${finding(project)}</p>
+        <p class="card__finding"><strong>Achado principal:</strong> ${fieldOrPending(project, 'finding')}</p>
         ${stack ? `<ul class="card__stack">${stack}</ul>` : ''}
+        <p class="card__actions">
+          <a href="${caseUrl(project)}">Ler case<span class="visually-hidden">: ${escapeHtml(project.title)}</span> <span aria-hidden="true">→</span></a>
+          ${project.links?.repo ? `<a class="card__secondary" href="${escapeHtml(project.links.repo)}">Repositório<span class="visually-hidden"> de ${escapeHtml(project.title)}</span></a>` : ''}
+        </p>
       </div>
     </article>`;
 }

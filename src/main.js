@@ -13,6 +13,7 @@ import './styles/components/chart.css';
 import './styles/components/skills.css';
 import './styles/components/trajectory.css';
 import './styles/components/contact.css';
+import './styles/components/case.css';
 
 import { initProjectFilter } from './js/project-filter.js';
 
