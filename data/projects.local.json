@@ -10,12 +10,22 @@
     "finding": "",
     "recommendation": "",
     "stack": ["Python", "PostgreSQL", "XGBoost", "FastAPI", "Docker", "K8s", "Power BI"],
-    "links": { "repo": "", "dashboard": "", "api": "" },
-    "cover": { "type": "line" },
+    "links": {
+      "repo": "",
+      "dashboard": "",
+      "api": ""
+    },
+    "cover": {
+      "type": "line"
+    },
     "charts": [],
     "featured": true,
     "order": 1,
-    "updated": "2026-12-08"
+    "updated": "2026-12-08",
+    "en": {
+      "question": "How much is a used car worth, and what weighs most on its price?",
+      "summary": "Regression model served via an API and monitored in a dashboard."
+    }
   },
   {
     "slug": "projeto-futebol",
@@ -28,12 +38,22 @@
     "finding": "",
     "recommendation": "",
     "stack": ["SQL", "Python", "Pandas", "Power BI"],
-    "links": { "repo": "", "dashboard": "", "api": "" },
-    "cover": { "type": "bar" },
+    "links": {
+      "repo": "",
+      "dashboard": "",
+      "api": ""
+    },
+    "cover": {
+      "type": "bar"
+    },
     "charts": [],
     "featured": true,
     "order": 2,
-    "updated": "2026-12-08"
+    "updated": "2026-12-08",
+    "en": {
+      "title": "[Football project]",
+      "question": "[Business question, e.g.: what separates the teams that get promoted from those that get relegated?]"
+    }
   },
   {
     "slug": "onionnet-afinidade",
@@ -46,11 +66,21 @@
     "finding": "",
     "recommendation": "",
     "stack": ["Python", "TensorFlow/Keras", "CNN", "LaTeX"],
-    "links": { "repo": "", "dashboard": "", "api": "" },
-    "cover": { "type": "scatter" },
+    "links": {
+      "repo": "",
+      "dashboard": "",
+      "api": ""
+    },
+    "cover": {
+      "type": "scatter"
+    },
     "charts": [],
     "featured": true,
     "order": 3,
-    "updated": "2026-12-08"
+    "updated": "2026-12-08",
+    "en": {
+      "title": "Protein–ligand binding affinity with OnionNet",
+      "question": "Master's research: changes to the OnionNet architecture to predict binding affinity from 3D structures."
+    }
   }
 ]

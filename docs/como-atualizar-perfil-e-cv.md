@@ -64,6 +64,27 @@ Use o link do **DOI** quando houver. Sem link, deixe `"url": ""` e o título apa
 - Ordem: mais recente e mais relevante para dados primeiro.
 - Os PDFs dos certificados ficam na pasta `cv/` local, **fora do Git**: alguns têm dados pessoais (CPF).
 
+### Versão em inglês (`en`)
+
+O site em inglês (`/en/`) usa o mesmo `profile.json`. O bloco `"en"` no fim do arquivo traz só o que muda em inglês; o resto (links, e-mail, anos, nomes de empresas) vem do original.
+
+- Listas (`experience`, `education`, `publications`, `certifications`, `skills`) são casadas **pela posição**: o 1º item do `en.experience` traduz o 1º item do `experience`, e assim por diante. Use `{}` para um item que não muda em inglês.
+- Campo que faltar em inglês aparece em português.
+- **Ao acrescentar um item** no original, acrescente a tradução na **mesma posição** do bloco `en` (senão os itens seguintes ficam desalinhados).
+
+```json
+"en": {
+  "availability": "Open to remote work and relocation",
+  "experience": [
+    { "period": "2024 — present", "title": "Deep Learning Researcher and Developer", "text": "..." },
+    { "title": "Python and NLP Developer (internship)", "text": "..." }
+  ],
+  "certifications": [{}, {}, {}, { "name": "Cloud Fundamentals" }]
+}
+```
+
+Textos fixos da página (títulos de seção, abertura) ficam em `en/index.html`; textos de interface (nav, botões, rótulos) em `src/js/render/i18n.js`.
+
 ## Atualizar o CV em PDF
 
 O PDF do CV **não fica no repositório**. Ele está no Google Drive, e o site só guarda o link (`links.cv`). Para atualizar:

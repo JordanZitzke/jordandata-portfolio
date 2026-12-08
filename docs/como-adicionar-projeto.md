@@ -173,6 +173,30 @@ Cada gráfico é um objeto em `charts`, com os dados em `data/projects/<slug>/ch
 
 O gráfico sai pronto no HTML, com tabela de dados em "Ver dados em tabela" e o valor de cada ponto ao passar o mouse.
 
+### Versão em inglês
+
+Cada projeto também aparece em `/en/` (card e página do case em `/en/projetos/<slug>/`). Para traduzir:
+
+- No objeto do projeto (ou no `portfolio.json`), um bloco `"en"` com os textos em inglês. Só o que muda; o que faltar aparece em português:
+
+```json
+"en": {
+  "title": "AutoMarket Analytics",
+  "question": "How much is a used car worth, and what weighs most on its price?",
+  "summary": "Regression model served via an API and monitored in a dashboard.",
+  "finding": "",
+  "recommendation": "",
+  "progress": "Sprint 2/6",
+  "charts": [
+    { "id": "feature-importance", "title": "Mileage weighs more on price than model year", "subtitle": "...", "source": "..." }
+  ]
+}
+```
+
+- Gráficos em `en.charts` são casados pelo `id` (os dados e o tipo vêm do original).
+- Texto do case em inglês: `case.en.md`, ao lado do `case.pt.md`, no mesmo formato. Sem ele, a página em inglês mostra o esqueleto PACE e um link para o case em português.
+- Números nos gráficos em inglês saem no padrão americano (`0.31`, `R$45,000`).
+
 ### 3. Conferir
 
 ```bash
@@ -204,6 +228,7 @@ meu-projeto/
 └── portfolio/
     ├── portfolio.json   # metadados (obrigatório): mesmo formato de um objeto do projects.local.json
     ├── case.pt.md       # texto do case em PACE (opcional; sem ele, aparece o esqueleto)
+    ├── case.en.md       # versão em inglês (opcional)
     └── charts/          # dados da miniatura e dos gráficos (csv ou json)
 ```
 

@@ -15,7 +15,8 @@ import { join } from 'node:path';
 import * as Plot from '@observablehq/plot';
 import { JSDOM } from 'jsdom';
 import { isSafePath } from './paths.js';
-import { escapeHtml, PLACEHOLDER } from './profile.js';
+import { escapeHtml } from './profile.js';
+import { STRINGS } from './i18n.js';
 import { parseCsv } from './cover.js';
 
 const { document } = new JSDOM('').window;
@@ -28,19 +29,20 @@ const C = {
 
 const TYPES = ['barX', 'barY', 'line', 'scatter'];
 
-const FORMATS = {
-  number: new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }),
-  percent: new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 }),
-  brl: new Intl.NumberFormat('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-    maximumFractionDigits: 0,
-  }),
+const FORMAT_OPTIONS = {
+  number: { maximumFractionDigits: 2 },
+  percent: { style: 'percent', maximumFractionDigits: 1 },
+  brl: { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 },
 };
 
-/** Formata número em pt-BR; texto passa direto. */
-export const formatValue = (value, format = 'number') =>
-  typeof value === 'number' ? (FORMATS[format] ?? FORMATS.number).format(value) : String(value);
+/** Formata número no padrão do idioma (pt: 0,31 · en: 0.31); texto passa direto. */
+export const formatValue = (value, format = 'number', lang = 'pt') =>
+  typeof value === 'number'
+    ? new Intl.NumberFormat(
+        STRINGS[lang].locale,
+        FORMAT_OPTIONS[format] ?? FORMAT_OPTIONS.number,
+      ).format(value)
+    : String(value);
 
 function readData(file) {
   const text = readFileSync(file, 'utf8');
@@ -80,7 +82,7 @@ function barsHtml(data, chart) {
         <span>${escapeHtml(d[y])}</span>
         <span class="bars__track">
           <span class="bars__bar" style="--v: ${d[x]}"></span>
-          <span class="bars__value">${formatValue(d[x], format)}</span>
+          <span class="bars__value">${formatValue(d[x], format, chart.lang)}</span>
         </span>
       </li>`,
   );
@@ -91,7 +93,7 @@ function barsHtml(data, chart) {
  * Eixo x: categorias na ordem do arquivo (barras); inteiros (ex.: anos) sem casas
  * decimais nem separador de milhar; outros números em pt-BR.
  */
-function xScale(data, { x, type }) {
+function xScale(data, { x, type, lang }) {
   if (type === 'barY') return { label: null, padding: 0.25, domain: data.map((d) => d[x]) };
 
   const values = [...new Set(data.map((d) => d[x]))];
@@ -100,14 +102,14 @@ function xScale(data, { x, type }) {
     label: null,
     ...(integers && values.length <= 12 ? { ticks: values } : { ticks: 6 }),
     tickFormat: (v) =>
-      typeof v !== 'number' ? String(v) : integers ? String(v) : formatValue(v, 'number'),
+      typeof v !== 'number' ? String(v) : integers ? String(v) : formatValue(v, 'number', lang),
   };
 }
 
 /** Gráficos com o Observable Plot (SVG pronto; o <title> de cada marca vira tooltip nativo). */
 function plotSvg(data, chart) {
   const { x, y, z, type, format } = chart;
-  const fmt = (v) => formatValue(v, format);
+  const fmt = (v) => formatValue(v, format, chart.lang);
   const tip = (d) => `${d[x]}: ${fmt(d[y])}${z ? ` (${d[z]})` : ''}`;
   // Linha de base no zero só nas barras (em linha/dispersão, o eixo começa perto dos dados)
   const marks =
@@ -198,7 +200,7 @@ function table(data, chart) {
   // barX: categoria em y e valor em x; nos outros, x é a categoria/eixo e y o valor
   const [category, value] = chart.type === 'barX' ? [chart.y, chart.x] : [chart.x, chart.y];
   const cols = [category, value, chart.z].filter(Boolean);
-  const cell = (d, c) => (c === value ? formatValue(d[c], chart.format) : d[c]);
+  const cell = (d, c) => (c === value ? formatValue(d[c], chart.format, chart.lang) : d[c]);
 
   const head = cols.map((c) => `<th scope="col">${escapeHtml(c)}</th>`).join('');
   const body = data
@@ -206,7 +208,7 @@ function table(data, chart) {
     .join('');
   return `
       <details class="chart__table">
-        <summary>Ver dados em tabela</summary>
+        <summary>${STRINGS[chart.lang].seeTable}</summary>
         <table>
           <thead><tr>${head}</tr></thead>
           <tbody>${body}</tbody>
@@ -215,24 +217,23 @@ function table(data, chart) {
 }
 
 function ariaLabel(data, chart) {
-  const kind = {
-    barX: 'Gráfico de barras horizontais',
-    barY: 'Gráfico de barras',
-    line: 'Gráfico de linha',
-    scatter: 'Gráfico de dispersão',
-  }[chart.type];
-  return `${kind}: ${chart.title ?? ''}. ${data.length} pontos; os valores estão na tabela logo abaixo.`;
+  const t = STRINGS[chart.lang];
+  return `${t.chartKinds[chart.type]}: ${chart.title ?? ''}. ${t.chartAria(data.length)}`;
 }
 
 /** HTML completo do gráfico, ou null (com aviso) se a configuração/dados forem inválidos. */
-export function renderChart(chart, dir, slug) {
+export function renderChart(config, dir, slug, lang = 'pt') {
+  const chart = { ...config, lang };
+  const t = STRINGS[lang];
   const { data, error } = load(chart, dir);
   if (error) {
     console.warn(`[case] gráfico "${chart.id ?? '?'}" de "${slug}" ignorado: ${error}`);
     return null;
   }
   for (const key of ['title', 'source']) {
-    if (!chart[key]) console.warn(`[case] gráfico "${chart.id}" de "${slug}" sem "${key}"`);
+    if (!chart[key] && lang === 'pt') {
+      console.warn(`[case] gráfico "${chart.id}" de "${slug}" sem "${key}"`);
+    }
   }
 
   const viz = chart.type === 'barX' ? barsHtml(data, chart) : plotSvg(data, chart);
@@ -240,13 +241,13 @@ export function renderChart(chart, dir, slug) {
   return `
     <figure class="chart" id="grafico-${escapeHtml(chart.id)}">
       <figcaption>
-        <p class="chart__title">${chart.title ? escapeHtml(chart.title) : PLACEHOLDER}</p>
+        <p class="chart__title">${chart.title ? escapeHtml(chart.title) : t.placeholder}</p>
         ${chart.subtitle ? `<p class="chart__subtitle">${escapeHtml(chart.subtitle)}</p>` : ''}
       </figcaption>
       <div class="chart__plot" role="img" aria-label="${escapeHtml(ariaLabel(data, chart))}">
         ${viz}
       </div>
-      <p class="chart__source">Fonte: ${chart.source ? escapeHtml(chart.source) : PLACEHOLDER}</p>
+      <p class="chart__source">${t.source}: ${chart.source ? escapeHtml(chart.source) : t.placeholder}</p>
       ${table(data, chart)}
     </figure>`;
 }
