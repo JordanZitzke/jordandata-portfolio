@@ -17,11 +17,9 @@ O site tem um objetivo: mostrar, em menos de 30 segundos, como cada projeto part
 | Gráficos | [Observable Plot](https://observablehq.com/plot/) no build (com jsdom): o SVG sai pronto no HTML, sem JS extra no navegador |
 | Animações | [GSAP](https://gsap.com) + ScrollTrigger em `src/js/motion.js`: revelam o conteúdo ao rolar, uma vez só; desligadas com `prefers-reduced-motion` e sem JS o conteúdo aparece normalmente |
 | Qualidade | ESLint, Stylelint, Prettier e html-validate; checagem no pre-commit (husky + lint-staged) |
-| CI/CD | GitHub Actions: CI em todo PR; deploy automático no GitHub Pages a cada push na `main` |
+| CI/CD | GitHub Actions: CI em todo PR; deploy no GitHub Pages a cada push na `main`, uma vez por dia e manual, trazendo antes os projetos dos repositórios com o tópico `portfolio` |
 | Hospedagem | GitHub Pages com domínio próprio (DNS no Registro.br) |
 | Fontes | Inter e JetBrains Mono, auto-hospedadas (licença SIL OFL) |
-
-Próximas etapas: projetos puxados automaticamente dos repositórios com o tópico `portfolio`.
 
 ---
 
@@ -42,6 +40,7 @@ npm run dev        # abre em http://localhost:5173
 | `npm run build` | Gera o site final em `dist/` |
 | `npm run preview` | Serve a pasta `dist/` para conferir o build |
 | `npm run lint` | ESLint + Stylelint + html-validate (home e páginas de case) |
+| `npm run sync` | Baixa os projetos dos repositórios com o tópico `portfolio` para `data/generated/` |
 | `npm run cases` | Gera as páginas de case em `projetos/` (o dev e o build já fazem isso sozinhos) |
 | `npm run format` | Formata tudo com Prettier |
 | `npm run format:check` | Só confere a formatação (é o que o CI roda) |
@@ -56,11 +55,13 @@ npm run dev        # abre em http://localhost:5173
 │   └── deploy.yml        # build + publicação no GitHub Pages (push na main)
 ├── data/
 │   ├── profile.json      # nome, links, habilidades, experiência, publicações, cursos
-│   ├── projects.local.json # projetos (cards), validados no build
+│   ├── projects.local.json # projetos sem repositório público (manual)
+│   ├── generated/          # projetos baixados do GitHub (npm run sync; fora do git)
 │   └── projects/<slug>/    # case.pt.md + charts/*.csv de cada projeto
 ├── docs/                 # tutoriais de manutenção
 ├── public/               # copiado como está: CNAME, fontes
 ├── scripts/
+│   ├── sync-projects.mjs # busca repos com o tópico portfolio e baixa portfolio/
 │   └── build-cases.mjs   # gera projetos/<slug>/index.html (pasta ignorada pelo git)
 ├── src/
 │   ├── main.js           # importa os estilos, o filtro e as animações

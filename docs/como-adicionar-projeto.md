@@ -1,14 +1,13 @@
 # Como adicionar um projeto
 
-Este tutorial muda conforme o site evolui. Veja em que fase o site está:
+Há dois jeitos, e os dois usam o mesmo formato de dados:
 
-| Fase | Como o projeto entra | Status |
-|---|---|---|
-| Antes | Card escrito à mão no `index.html` | substituído |
-| **Hoje** (Etapa 4) | Um objeto no `data/projects.local.json` | ✅ em uso |
-| Etapa 7 | Automático: repositório com o tópico `portfolio` + pasta `portfolio/` | a fazer |
+| Jeito | Quando usar |
+|---|---|
+| **Automático pelo GitHub** (recomendado) | O projeto tem repositório público. Você só mexe no repositório do projeto; o site se atualiza sozinho. Ver ["Automático pelo GitHub"](#automático-pelo-github). |
+| Manual, no `data/projects.local.json` | Projeto sem repositório público (ex.: pesquisa, trabalho fechado), ou para rascunhar antes de criar o repositório. |
 
-Quando uma fase nova entrar, este arquivo é atualizado no mesmo PR.
+Se um projeto existir nos dois lugares com o mesmo `slug`, **vale o do GitHub**.
 
 ---
 
@@ -25,7 +24,9 @@ Recrutadores leem o card em poucos segundos. Responda estas perguntas antes de m
 
 ---
 
-## Hoje: um objeto no `data/projects.local.json`
+## Manual: um objeto no `data/projects.local.json`
+
+Também é a referência de todos os campos, que valem igual para o `portfolio.json` do modo automático.
 
 Os cards são gerados no build a partir desse arquivo (código em `src/js/render/projects.js`). Não precisa mexer no HTML.
 
@@ -193,23 +194,36 @@ Abra o PR, espere o check **Lint e build** ficar verde e faça o merge. O deploy
 
 ---
 
-## Etapa 7 (em breve): automático pelo GitHub
+## Automático pelo GitHub
 
-1. No repositório do projeto, adicione o tópico **`portfolio`** (página do repo → ⚙️ ao lado de *About* → *Topics*).
+1. No repositório do projeto (público), adicione o tópico **`portfolio`**: página do repo → ⚙️ ao lado de *About* → *Topics*.
 2. Crie a pasta `portfolio/` na raiz do repositório:
 
 ```
 meu-projeto/
 └── portfolio/
-    ├── portfolio.json   # metadados (obrigatório)
-    ├── case.pt.md       # texto do case em PACE (obrigatório)
-    ├── cover.svg        # opcional: miniatura do card
-    └── charts/          # dados dos gráficos (csv ou json)
+    ├── portfolio.json   # metadados (obrigatório): mesmo formato de um objeto do projects.local.json
+    ├── case.pt.md       # texto do case em PACE (opcional; sem ele, aparece o esqueleto)
+    └── charts/          # dados da miniatura e dos gráficos (csv ou json)
 ```
 
-3. O deploy diário do site encontra o repositório e monta o card e a página do case sozinho. Projeto com `portfolio.json` inválido é ignorado com um aviso, e o site não quebra.
+3. Faça push no repositório do projeto. O site busca os projetos **uma vez por dia** (06:00, horário de Brasília) e a cada deploy. Para publicar na hora: no repositório do site, aba *Actions* → *Deploy* → *Run workflow*.
 
-O `portfolio.json` usa o mesmo formato dos objetos do `projects.local.json`. Exemplo:
+O que o site faz sozinho:
+
+- `links.repo` vazio vira o endereço do repositório; `updated` vazio vira a data do último push.
+- Só baixa os arquivos citados no `portfolio.json` (`cover.data` e `charts[].data`), e só com caminhos simples dentro de `portfolio/` (ex.: `charts/preco.csv`). Caminho com `..` é recusado.
+- `portfolio.json` inválido: o projeto é ignorado com um aviso no log do *Deploy*, e o resto do site sai normal.
+- Se a API do GitHub falhar, o site é publicado com o `data/projects.local.json`.
+
+Para conferir no seu computador antes de esperar o deploy:
+
+```bash
+npm run sync    # baixa para data/generated/ (pasta fora do git)
+npm run dev
+```
+
+Exemplo de `portfolio/portfolio.json`:
 
 ```json
 {
@@ -219,20 +233,15 @@ O `portfolio.json` usa o mesmo formato dos objetos do `projects.local.json`. Exe
   "status": "in-progress",
   "progress": "Sprint 2/6",
   "question": "Quanto vale um carro usado, e o que mais pesa no preço?",
+  "summary": "Modelo de regressão servido via API e acompanhado em dashboard.",
   "finding": "",
   "recommendation": "",
-  "stack": ["Python", "PostgreSQL", "XGBoost"],
-  "links": { "repo": "https://github.com/JordanZitzke/automarket-analytics", "dashboard": "", "api": "" },
-  "featured": true,
-  "order": 1,
-  "updated": "2026-12-03"
+  "stack": ["Python", "PostgreSQL", "XGBoost", "FastAPI"],
+  "links": { "repo": "", "dashboard": "", "api": "" },
+  "cover": { "type": "line", "data": "charts/cover.csv", "x": "idade", "y": "preco" },
+  "charts": [],
+  "order": 1
 }
 ```
 
-| Campo | Valores |
-|---|---|
-| `track` | `analytics` ou `data-science` |
-| `status` | `in-progress` ou `done` |
-| `finding` | vazio mostra "[em andamento]" |
-
-O formato do `case.pt.md` e dos gráficos é o mesmo da seção "Página do case" acima.
+Quando o projeto entrar pelo GitHub, apague o objeto dele do `data/projects.local.json` (ou deixe: o do GitHub tem prioridade).

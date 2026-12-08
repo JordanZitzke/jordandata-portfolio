@@ -13,6 +13,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import * as Plot from '@observablehq/plot';
 import { JSDOM } from 'jsdom';
+import { isSafePath } from './paths.js';
 
 const { document } = new JSDOM('').window;
 
@@ -107,6 +108,8 @@ function load(cover, dir) {
     return { error: `"cover.type" deve ser ${Object.keys(MARKS).join(', ')}` };
   if (!cover.x || !cover.y) return { error: '"cover" precisa de "x" e "y"' };
 
+  if (!isSafePath(cover.data))
+    return { error: `caminho recusado "${cover.data}" (use algo como charts/arquivo.csv)` };
   const file = join(dir, cover.data);
   if (!existsSync(file)) return { error: `arquivo não encontrado: ${file}` };
 

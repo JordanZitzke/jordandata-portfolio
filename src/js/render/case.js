@@ -16,6 +16,7 @@ import { Marked } from 'marked';
 import { escapeHtml, PLACEHOLDER } from './profile.js';
 import { fieldOrPending, STATUS, TRACKS } from './projects.js';
 import { renderChart } from './chart.js';
+import { isSafeUrl } from './paths.js';
 
 // O título do projeto é o único <h1>; títulos do Markdown começam no <h2>
 const marked = new Marked({
@@ -61,7 +62,7 @@ function hero(project) {
     ? `${status.label} · ${escapeHtml(project.progress)}`
     : status.label;
   const stack = (project.stack ?? []).map((item) => `<li>${escapeHtml(item)}</li>`).join('');
-  const links = LINKS.filter(([key]) => project.links?.[key])
+  const links = LINKS.filter(([key]) => isSafeUrl(project.links?.[key]))
     .map(
       ([key, label], i) =>
         `<a class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" href="${escapeHtml(project.links[key])}">${label}</a>`,

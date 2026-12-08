@@ -5,8 +5,8 @@
  */
 
 import { escapeHtml, PLACEHOLDER } from './profile.js';
-import { join } from 'node:path';
 import { plotCover } from './cover.js';
+import { isSafeUrl } from './paths.js';
 
 export const TRACKS = {
   analytics: 'Análise de Dados',
@@ -88,9 +88,9 @@ const COVERS = {
       .join('')}`,
 };
 
-function cover(project, dataDir) {
+function cover(project) {
   const svg =
-    plotCover(project, join(dataDir, project.slug)) ??
+    plotCover(project, project.dataDir) ??
     `<svg viewBox="0 0 300 100" preserveAspectRatio="none">
         <path class="cover__axis" d="M0 98H300" />
         ${COVERS[project.cover?.type] ?? COVERS.line}
@@ -116,7 +116,7 @@ export function fieldOrPending(project, key, warn = true) {
   return PLACEHOLDER;
 }
 
-function card(project, dataDir) {
+function card(project) {
   const status = STATUS[project.status];
   const statusText = project.progress
     ? `${status.label} · ${escapeHtml(project.progress)}`
@@ -126,7 +126,7 @@ function card(project, dataDir) {
 
   return `
     <article class="card" data-track="${project.track}">
-      ${cover(project, dataDir)}
+      ${cover(project)}
       <div class="card__body">
         <div class="card__meta">
           <span class="status-chip status-chip--neutral">${TRACKS[project.track]}</span>
@@ -138,7 +138,7 @@ function card(project, dataDir) {
         ${stack ? `<ul class="card__stack">${stack}</ul>` : ''}
         <p class="card__actions">
           <a href="${caseUrl(project)}">Ler case<span class="visually-hidden">: ${escapeHtml(project.title)}</span> <span aria-hidden="true">→</span></a>
-          ${project.links?.repo ? `<a class="card__secondary" href="${escapeHtml(project.links.repo)}">Repositório<span class="visually-hidden"> de ${escapeHtml(project.title)}</span></a>` : ''}
+          ${isSafeUrl(project.links?.repo) ? `<a class="card__secondary" href="${escapeHtml(project.links.repo)}">Repositório<span class="visually-hidden"> de ${escapeHtml(project.title)}</span></a>` : ''}
         </p>
       </div>
     </article>`;
@@ -164,15 +164,15 @@ function filter(list) {
 
 /**
  * Bloco <!-- render:projects --> do index.html.
- * dataDir: pasta com os dados de cada projeto (data/projects/<slug>/).
+ * Cada projeto traz em "dataDir" a pasta com os seus dados (case.pt.md, charts/).
  */
-export function projects(list, dataDir) {
+export function projects(list) {
   if (list.length === 0) {
     return '<p class="card__text">Nenhum projeto publicado ainda.</p>';
   }
   const html = `
     ${filter(list)}
-    <div class="cards" id="lista-projetos">${list.map((p) => card(p, dataDir)).join('')}</div>`;
+    <div class="cards" id="lista-projetos">${list.map(card).join('')}</div>`;
   // Tira espaços no fim das linhas que os templates deixam (html-validate reclama)
   return html.trim().replace(/[ \t]+$/gm, '');
 }

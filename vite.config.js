@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { escapeHtml, PLACEHOLDER, renderers } from './src/js/render/profile.js';
-import { loadProjects, projects } from './src/js/render/projects.js';
-import { buildCases, paths } from './scripts/build-cases.mjs';
+import { projects } from './src/js/render/projects.js';
+import { buildCases, paths, readProjects } from './scripts/build-cases.mjs';
 
 const partialsDir = fileURLToPath(new URL('./src/templates/partials', import.meta.url));
 const templatesDir = fileURLToPath(new URL('./src/templates', import.meta.url));
@@ -14,7 +14,7 @@ const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 // Blocos <!-- render:nome -->: os do perfil + os cards de projetos
 const blocks = {
   ...renderers,
-  projects: (data) => projects(data.projects, paths.projectsData),
+  projects: (data) => projects(data.projects),
 };
 
 /**
@@ -29,7 +29,14 @@ function siteData() {
   return {
     name: 'site-data',
     configureServer(server) {
-      const sources = [paths.profile, paths.projects, paths.projectsData, templatesDir];
+      const sources = [
+        paths.profile,
+        paths.projects,
+        paths.projectsData,
+        paths.generated,
+        paths.generatedData,
+        templatesDir,
+      ];
       server.watcher.add(sources);
       server.watcher.on('all', (_event, file) => {
         if (!sources.some((source) => file.startsWith(source))) return;
@@ -42,7 +49,7 @@ function siteData() {
       handler(html) {
         const profile = {
           ...readJson(paths.profile),
-          projects: loadProjects(readJson(paths.projects)),
+          projects: readProjects(),
           year: new Date().getFullYear(),
         };
 

@@ -1,10 +1,14 @@
-# Deploy: a cada push na main, gera o site e publica no GitHub Pages.
+# Deploy: traz os projetos do GitHub, gera o site e publica no GitHub Pages.
 name: Deploy
 
 on:
   push:
     branches: [main]
     paths-ignore: ['**.md']
+  # Uma vez por dia (09:00 UTC = 06:00 em Brasília): pega projetos novos/atualizados
+  # nos repositórios com o tópico "portfolio", sem precisar de push aqui.
+  schedule:
+    - cron: '0 9 * * *'
   # Botão "Run workflow" na aba Actions, para publicar à mão
   workflow_dispatch:
 
@@ -41,6 +45,13 @@ jobs:
 
       - name: Instalar dependências
         run: npm ci
+
+      # Busca os repositórios com o tópico "portfolio" e baixa a pasta portfolio/ de cada um.
+      # Se a API falhar, o passo avisa e o build segue com data/projects.local.json.
+      - name: Sincronizar projetos do GitHub
+        run: npm run sync
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Build (Vite)
         run: npm run build
