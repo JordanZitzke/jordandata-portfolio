@@ -14,7 +14,8 @@
     "format": "prettier --write \"**/*.{js,mjs,css,html,json,yml}\"",
     "format:check": "prettier --check \"**/*.{js,mjs,css,html,json,yml}\"",
     "prepare": "husky",
-    "cases": "node scripts/build-cases.mjs"
+    "cases": "node scripts/build-cases.mjs",
+    "sync": "node scripts/sync-projects.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

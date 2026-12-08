@@ -5,6 +5,9 @@ node_modules/
 dist/
 # páginas de case geradas por scripts/build-cases.mjs
 projetos/
+# projetos baixados do GitHub por scripts/sync-projects.mjs
+data/generated/
+data/generated.tmp/
 
 # variáveis de ambiente
 .env

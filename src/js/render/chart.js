@@ -14,6 +14,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as Plot from '@observablehq/plot';
 import { JSDOM } from 'jsdom';
+import { isSafePath } from './paths.js';
 import { escapeHtml, PLACEHOLDER } from './profile.js';
 import { parseCsv } from './cover.js';
 
@@ -52,6 +53,8 @@ function load(chart, dir) {
   if (!TYPES.includes(chart.type)) return { error: `"type" deve ser ${TYPES.join(', ')}` };
   if (!chart.data || !chart.x || !chart.y) return { error: 'precisa de "data", "x" e "y"' };
 
+  if (!isSafePath(chart.data))
+    return { error: `caminho recusado "${chart.data}" (use algo como charts/arquivo.csv)` };
   const file = join(dir, chart.data);
   if (!existsSync(file)) return { error: `arquivo não encontrado: ${file}` };
 

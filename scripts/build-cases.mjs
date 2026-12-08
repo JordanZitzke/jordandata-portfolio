@@ -1,6 +1,6 @@
 /**
  * Gera uma página por projeto: projetos/<slug>/index.html (pasta ignorada pelo git).
- * Usa src/templates/case.html + data/projects/<slug>/ (case.pt.md e charts/).
+ * Usa src/templates/case.html + a pasta de dados de cada projeto (case.pt.md e charts/).
  * O Vite depois trata essas páginas como as outras: inclui nav/rodapé,
  * preenche {{...}} do profile.json e empacota CSS/JS.
  *
@@ -8,7 +8,7 @@
  * Para gerar à mão: node scripts/build-cases.mjs
  */
 
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { escapeHtml } from '../src/js/render/profile.js';
@@ -21,16 +21,38 @@ export const paths = {
   profile: join(root, 'data/profile.json'),
   projects: join(root, 'data/projects.local.json'),
   projectsData: join(root, 'data/projects'),
+  // Etapa 7: projetos baixados do GitHub por scripts/sync-projects.mjs (ignorado pelo git)
+  generated: join(root, 'data/generated/projects.json'),
+  generatedData: join(root, 'data/generated/projects'),
   template: join(root, 'src/templates/case.html'),
   output: join(root, 'projetos'),
 };
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 
+/**
+ * Lista final de projetos, validada e ordenada por "order":
+ * os baixados do GitHub (data/generated/) + os locais (data/projects.local.json)
+ * cujo slug não veio do GitHub. Cada um traz "dataDir", a pasta dos seus dados.
+ */
+export function readProjects() {
+  const withDir = (dir) => (project) => ({ ...project, dataDir: join(dir, project.slug) });
+
+  const generated = existsSync(paths.generated)
+    ? loadProjects(readJson(paths.generated)).map(withDir(paths.generatedData))
+    : [];
+  const fromGitHub = new Set(generated.map((p) => p.slug));
+  const local = loadProjects(readJson(paths.projects))
+    .filter((p) => !fromGitHub.has(p.slug))
+    .map(withDir(paths.projectsData));
+
+  return [...generated, ...local].sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
+}
+
 /** Gera as páginas e devolve { "case-<slug>": caminho } para o Vite usar como entradas. */
 export function buildCases() {
   const profile = readJson(paths.profile);
-  const projects = loadProjects(readJson(paths.projects));
+  const projects = readProjects();
   const template = readFileSync(paths.template, 'utf8');
   const site = (profile.siteUrl ?? '').replace(/\/$/, '');
 
@@ -47,7 +69,7 @@ export function buildCases() {
     const html = template
       .replace(/\{\{\s*case\.(\w+)\s*\}\}/g, (_, key) => escapeHtml(values[key] ?? ''))
       .replace('<!-- case:content -->', () =>
-        renderCase(project, join(paths.projectsData, project.slug)).replace(/[ \t]+$/gm, ''),
+        renderCase(project, project.dataDir).replace(/[ \t]+$/gm, ''),
       );
 
     const dir = join(paths.output, project.slug);
