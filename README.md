@@ -15,12 +15,13 @@ O site tem um objetivo: mostrar, em menos de 30 segundos, como cada projeto part
 | Site | HTML, CSS e JavaScript puros, empacotados com [Vite](https://vite.dev) |
 | Conteúdo | `data/profile.json` e `data/projects.local.json`, convertidos em HTML no build (o site funciona sem JavaScript) |
 | Gráficos | [Observable Plot](https://observablehq.com/plot/) no build (com jsdom): o SVG sai pronto no HTML, sem JS extra no navegador |
+| Animações | [GSAP](https://gsap.com) + ScrollTrigger em `src/js/motion.js`: revelam o conteúdo ao rolar, uma vez só; desligadas com `prefers-reduced-motion` e sem JS o conteúdo aparece normalmente |
 | Qualidade | ESLint, Stylelint, Prettier e html-validate; checagem no pre-commit (husky + lint-staged) |
 | CI/CD | GitHub Actions: CI em todo PR; deploy automático no GitHub Pages a cada push na `main` |
 | Hospedagem | GitHub Pages com domínio próprio (DNS no Registro.br) |
 | Fontes | Inter e JetBrains Mono, auto-hospedadas (licença SIL OFL) |
 
-Próximas etapas: animações com GSAP e projetos puxados automaticamente dos repositórios com o tópico `portfolio`.
+Próximas etapas: projetos puxados automaticamente dos repositórios com o tópico `portfolio`.
 
 ---
 
@@ -62,7 +63,7 @@ npm run dev        # abre em http://localhost:5173
 ├── scripts/
 │   └── build-cases.mjs   # gera projetos/<slug>/index.html (pasta ignorada pelo git)
 ├── src/
-│   ├── main.js           # importa os estilos
+│   ├── main.js           # importa os estilos, o filtro e as animações
 │   ├── js/render/        # funções que transformam os JSONs em HTML (no build): perfil, cards, case, gráficos
 │   ├── templates/        # case.html + partials/ (nav, contato, rodapé compartilhados)
 │   └── styles/

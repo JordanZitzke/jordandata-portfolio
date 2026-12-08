@@ -110,6 +110,18 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
+/* Máscara do título nas animações (criada pelo motion.js). O respiro embaixo evita cortar g, p, ç. */
+.motion-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.motion-mask__inner {
+  display: inline-block;
+}
+
 /* "hidden" sempre esconde, mesmo em componentes com display próprio (ex.: .card) */
 [hidden] {
   display: none !important;

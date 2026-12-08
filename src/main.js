@@ -16,5 +16,7 @@ import './styles/components/contact.css';
 import './styles/components/case.css';
 
 import { initProjectFilter } from './js/project-filter.js';
+import { initMotion } from './js/motion.js';
 
 initProjectFilter();
+initMotion();
