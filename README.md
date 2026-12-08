@@ -21,7 +21,7 @@ O site tem um objetivo: mostrar, em menos de 30 segundos, como cada projeto part
 | Analytics | [GoatCounter](https://www.goatcounter.com) (sem cookies), ligado só quando `analytics.goatcounter` do `profile.json` tem o código do site |
 | CI/CD | GitHub Actions: CI em todo PR; deploy no GitHub Pages a cada push na `main`, uma vez por dia e manual, trazendo antes os projetos dos repositórios com o tópico `portfolio` |
 | Hospedagem | GitHub Pages com domínio próprio (DNS no Registro.br) |
-| Fontes | Inter e JetBrains Mono, auto-hospedadas (licença SIL OFL) |
+| Fontes | Inter e JetBrains Mono, auto-hospedadas (licença SIL OFL), reduzidas ao alfabeto latino (português, pontuação, setas): 144 KB no total. Para refazer a partir das originais: `pip install fonttools brotli` e `pyftsubset <original>.woff2 --unicodes="U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2190-2195,U+2212,U+2215,U+2248,U+2260,U+2264-2265" --layout-features+=tnum,case --flavor=woff2 --output-file=public/fonts/<nome>.woff2` |
 
 ---
 
