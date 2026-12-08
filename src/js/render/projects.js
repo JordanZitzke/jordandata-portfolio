@@ -125,12 +125,32 @@ function card(project) {
     </article>`;
 }
 
+/**
+ * Abas Todos / Análise / Ciência de Dados (padrão "tabs" da WAI-ARIA).
+ * Saem com "hidden": sem JS, todos os cards ficam visíveis e não sobra botão sem ação.
+ * Só aparecem se houver projetos de mais de uma trilha.
+ */
+function filter(list) {
+  const tracks = Object.keys(TRACKS).filter((track) => list.some((p) => p.track === track));
+  if (tracks.length < 2) return '';
+
+  const tabs = [['all', 'Todos'], ...tracks.map((track) => [track, TRACKS[track]])].map(
+    ([value, label], i) => `
+      <button type="button" class="filter__tab" role="tab" id="filtro-${value}"
+        aria-selected="${i === 0}" aria-controls="lista-projetos" tabindex="${i === 0 ? 0 : -1}"
+        data-filter="${value}">${label}</button>`,
+  );
+  return `<div class="filter" role="tablist" aria-label="Filtrar projetos por trilha" hidden>${tabs.join('')}</div>`;
+}
+
 /** Bloco <!-- render:projects --> do index.html */
 export function projects(list) {
   if (list.length === 0) {
     return '<p class="card__text">Nenhum projeto publicado ainda.</p>';
   }
-  const html = `<div class="cards">${list.map(card).join('')}</div>`;
+  const html = `
+    ${filter(list)}
+    <div class="cards" id="lista-projetos">${list.map(card).join('')}</div>`;
   // Tira espaços no fim das linhas que os templates deixam (html-validate reclama)
-  return html.replace(/[ \t]+$/gm, '');
+  return html.trim().replace(/[ \t]+$/gm, '');
 }

@@ -1,0 +1,42 @@
+/* Filtro de projetos: controle segmentado (Todos / Análise / Ciência de Dados) */
+.filter {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-12);
+  padding: var(--space-1);
+  background: var(--color-bg);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.filter__tab {
+  min-height: var(--tap-min);
+  padding-inline: var(--space-4);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--color-ink-2);
+  font: inherit;
+  font-size: var(--fs-15);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.filter__tab:hover {
+  color: var(--color-ink);
+}
+
+.filter__tab[aria-selected='true'] {
+  background: var(--color-surface);
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+
+/* Título da seção já tem margem; o filtro fica entre ele e os cards */
+.section-head:has(+ .filter:not([hidden])) {
+  margin-bottom: var(--space-8);
+}
