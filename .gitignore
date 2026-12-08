@@ -3,6 +3,8 @@ node_modules/
 
 # build
 dist/
+# páginas de case geradas por scripts/build-cases.mjs
+projetos/
 
 # variáveis de ambiente
 .env

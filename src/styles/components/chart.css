@@ -20,6 +20,29 @@
   font-size: var(--fs-14);
 }
 
+/* Gráficos do Plot (SVG gerado no build).
+   Largura mínima para o texto dos eixos não ficar ilegível; em tela estreita, rola dentro do card. */
+.chart__plot:has(svg) {
+  overflow-x: auto;
+}
+
+.chart__plot svg {
+  min-width: 560px;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+}
+
+/* Linhas de eixo e marcas de tick mais claras que o texto */
+.chart__plot [aria-label='x-axis tick'],
+.chart__plot [aria-label='y-axis tick'] {
+  color: var(--chart-axis);
+}
+
 /* Barras horizontais: largura vem de --v (valor) / --max (maior valor) */
 .bars {
   display: grid;
