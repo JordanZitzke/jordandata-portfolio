@@ -72,7 +72,7 @@ Abra `data/projects.local.json`, copie um objeto inteiro (de `{` até `}`), cole
 | `summary` | não | frase depois da pergunta |
 | `finding` | não | vazio mostra "[em andamento]"; se o projeto está `done` e vazio, mostra "[preencher]" e avisa no terminal |
 | `stack` | não | lista de tecnologias (só o que foi usado de verdade) |
-| `cover.type` | não | miniatura provisória: `line`, `bar` ou `scatter` |
+| `cover` | não | miniatura do card; veja "Miniatura com dados reais" abaixo |
 | `order` | não | posição do card (1 = primeiro) |
 
 `recommendation`, `links`, `charts`, `featured` e `updated` já ficam no arquivo porque serão usados nas próximas etapas (página do case, gráficos).
@@ -85,6 +85,33 @@ Se um projeto estiver inválido (faltou campo obrigatório ou valor errado em `t
 
 O resto do site continua funcionando.
 
+### Miniatura com dados reais
+
+A miniatura é desenhada no build com o [Observable Plot](https://observablehq.com/plot/) a partir de um CSV do projeto. O SVG sai pronto no HTML (nenhum JS a mais no site).
+
+1. Salve o CSV em `data/projects/<slug>/charts/cover.csv` (primeira linha = nomes das colunas; números com ponto decimal, ex.: `0.31`).
+2. Aponte para ele no `cover` do projeto:
+
+| `cover.type` | Desenho | Campos |
+|---|---|---|
+| `line` | linha; com `z`, uma linha por série, a de `highlight` em azul e as outras em cinza | `x`, `y`, `z` (opcional), `highlight` |
+| `bar` | barras na ordem do CSV; a barra cujo `x` é igual a `highlight` fica azul | `x` (categoria), `y` (valor), `highlight` |
+| `scatter` | pontos azuis + linha de tendência tracejada | `x`, `y` |
+
+Exemplo (preço médio por idade do carro, uma série):
+
+```json
+"cover": { "type": "line", "data": "charts/cover.csv", "x": "idade", "y": "preco" }
+```
+
+```csv
+idade,preco
+0,[preencher]
+1,[preencher]
+```
+
+Sem `cover.data`, o card usa um desenho provisório do tipo escolhido. Se o arquivo não existir ou uma coluna não bater, o terminal avisa (`[projetos] miniatura de "<slug>" ignorada: ...`) e o desenho provisório é usado.
+
 ### 3. Conferir
 
 ```bash
@@ -92,12 +119,12 @@ npm run dev      # olhe o card em http://localhost:5173/#projetos
 npm run build    # avisos de projeto aparecem aqui também
 ```
 
-O `npm run dev` recarrega a página sozinho quando você salva o JSON. Confira em tela larga e estreita: a grade de cards se reorganiza sozinha.
+O `npm run dev` recarrega a página sozinho quando você salva o JSON ou um CSV. Confira em tela larga e estreita: a grade de cards se reorganiza sozinha.
 
 ### 4. Commit e PR
 
 ```bash
-git add data/projects.local.json
+git add data/projects.local.json data/projects/
 git commit -m "feat: adiciona projeto <nome>"
 git push -u origin feat/projeto-<nome-curto>
 ```

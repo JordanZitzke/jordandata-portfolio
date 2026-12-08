@@ -6,6 +6,7 @@ import { loadProjects, projects } from './src/js/render/projects.js';
 
 const profilePath = fileURLToPath(new URL('./data/profile.json', import.meta.url));
 const projectsPath = fileURLToPath(new URL('./data/projects.local.json', import.meta.url));
+const projectsDataDir = fileURLToPath(new URL('./data/projects', import.meta.url));
 const watched = [profilePath, projectsPath];
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
@@ -13,7 +14,7 @@ const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 // Blocos <!-- render:nome --> do index.html: os do perfil + os cards de projetos
 const blocks = {
   ...renderers,
-  projects: (data) => projects(data.projects),
+  projects: (data) => projects(data.projects, projectsDataDir),
 };
 
 /**
@@ -27,9 +28,11 @@ function profileData() {
   return {
     name: 'profile-data',
     configureServer(server) {
-      server.watcher.add(watched);
-      server.watcher.on('change', (file) => {
-        if (watched.includes(file)) server.ws.send({ type: 'full-reload' });
+      server.watcher.add([...watched, projectsDataDir]);
+      server.watcher.on('all', (_event, file) => {
+        if (watched.includes(file) || file.startsWith(projectsDataDir)) {
+          server.ws.send({ type: 'full-reload' });
+        }
       });
     },
     transformIndexHtml(html) {

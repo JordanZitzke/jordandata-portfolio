@@ -14,12 +14,13 @@ O site tem um objetivo: mostrar, em menos de 30 segundos, como cada projeto part
 |---|---|
 | Site | HTML, CSS e JavaScript puros, empacotados com [Vite](https://vite.dev) |
 | Conteúdo | `data/profile.json` e `data/projects.local.json`, convertidos em HTML no build (o site funciona sem JavaScript) |
+| Gráficos | [Observable Plot](https://observablehq.com/plot/) no build (com jsdom): o SVG sai pronto no HTML, sem JS extra no navegador |
 | Qualidade | ESLint, Stylelint, Prettier e html-validate; checagem no pre-commit (husky + lint-staged) |
 | CI/CD | GitHub Actions: CI em todo PR; deploy automático no GitHub Pages a cada push na `main` |
 | Hospedagem | GitHub Pages com domínio próprio (DNS no Registro.br) |
 | Fontes | Inter e JetBrains Mono, auto-hospedadas (licença SIL OFL) |
 
-Próximas etapas: gráficos com Observable Plot, animações com GSAP, páginas de case por projeto e projetos puxados automaticamente dos repositórios com o tópico `portfolio`.
+Próximas etapas: animações com GSAP, páginas de case por projeto e projetos puxados automaticamente dos repositórios com o tópico `portfolio`.
 
 ---
 
@@ -53,7 +54,8 @@ npm run dev        # abre em http://localhost:5173
 │   └── deploy.yml        # build + publicação no GitHub Pages (push na main)
 ├── data/
 │   ├── profile.json      # nome, links, habilidades, experiência, publicações, cursos
-│   └── projects.local.json # projetos (cards), validados no build
+│   ├── projects.local.json # projetos (cards), validados no build
+│   └── projects/<slug>/    # CSVs de cada projeto (miniatura do card)
 ├── docs/                 # tutoriais de manutenção
 ├── public/               # copiado como está: CNAME, fontes
 ├── src/
