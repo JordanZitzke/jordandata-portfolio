@@ -48,6 +48,14 @@
   gap: var(--space-2);
 }
 
+/* Seletor de idioma (PT/EN): mesmo formato dos ícones, com a sigla em mono */
+.nav__lang {
+  font-family: var(--font-mono);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-label);
+}
+
 @media (width < 900px) {
   .nav__links {
     display: none;

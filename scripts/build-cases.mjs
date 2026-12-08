@@ -1,5 +1,6 @@
 /**
- * Gera uma página por projeto: projetos/<slug>/index.html (pasta ignorada pelo git).
+ * Gera uma página por projeto e idioma: projetos/<slug>/ (PT) e en/projetos/<slug>/ (EN),
+ * pastas ignoradas pelo git.
  * Usa src/templates/case.html + a pasta de dados de cada projeto (case.pt.md e charts/).
  * O Vite depois trata essas páginas como as outras: inclui nav/rodapé,
  * preenche {{...}} do profile.json e empacota CSS/JS.
@@ -14,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { escapeHtml } from '../src/js/render/profile.js';
 import { loadProjects } from '../src/js/render/projects.js';
 import { renderCase } from '../src/js/render/case.js';
+import { LANGS, localize, STRINGS } from '../src/js/render/i18n.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
@@ -25,7 +27,6 @@ export const paths = {
   generated: join(root, 'data/generated/projects.json'),
   generatedData: join(root, 'data/generated/projects'),
   template: join(root, 'src/templates/case.html'),
-  output: join(root, 'projetos'),
 };
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
@@ -56,26 +57,32 @@ export function buildCases() {
   const template = readFileSync(paths.template, 'utf8');
   const site = (profile.siteUrl ?? '').replace(/\/$/, '');
 
-  // Recria a pasta do zero para não sobrar página de projeto removido
-  rmSync(paths.output, { recursive: true, force: true });
-
   const inputs = {};
-  for (const project of projects) {
-    const values = {
-      pageTitle: `${project.title} — ${profile.shortName ?? profile.name}`,
-      description: project.question,
-      url: `${site}/projetos/${project.slug}/`,
-    };
-    const html = template
-      .replace(/\{\{\s*case\.(\w+)\s*\}\}/g, (_, key) => escapeHtml(values[key] ?? ''))
-      .replace('<!-- case:content -->', () =>
-        renderCase(project, project.dataDir).replace(/[ \t]+$/gm, ''),
-      );
+  for (const lang of LANGS) {
+    const prefix = lang === 'pt' ? '' : `${lang}/`;
+    const output = join(root, prefix, 'projetos');
+    // Recria a pasta do zero para não sobrar página de projeto removido
+    rmSync(output, { recursive: true, force: true });
 
-    const dir = join(paths.output, project.slug);
-    mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, 'index.html'), html);
-    inputs[`case-${project.slug}`] = join(dir, 'index.html');
+    for (const original of projects) {
+      const project = localize(original, lang);
+      const values = {
+        pageTitle: `${project.title} — ${profile.shortName ?? profile.name}`,
+        description: project.question,
+        url: `${site}/${prefix}projetos/${project.slug}/`,
+      };
+      const html = template
+        .replace('<html lang="pt-BR">', `<html lang="${STRINGS[lang].htmlLang}">`)
+        .replace(/\{\{\s*case\.(\w+)\s*\}\}/g, (_, key) => escapeHtml(values[key] ?? ''))
+        .replace('<!-- case:content -->', () =>
+          renderCase(project, project.dataDir, lang).replace(/[ \t]+$/gm, ''),
+        );
+
+      const dir = join(output, project.slug);
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, 'index.html'), html);
+      inputs[`case-${lang}-${project.slug}`] = join(dir, 'index.html');
+    }
   }
   return inputs;
 }
@@ -83,5 +90,5 @@ export function buildCases() {
 // Executado direto pelo terminal
 if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
   const inputs = buildCases();
-  console.log(`[case] ${Object.keys(inputs).length} página(s) em projetos/`);
+  console.log(`[case] ${Object.keys(inputs).length} página(s) em projetos/ e en/projetos/`);
 }

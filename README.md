@@ -17,6 +17,7 @@ O site tem um objetivo: mostrar, em menos de 30 segundos, como cada projeto part
 | Gráficos | [Observable Plot](https://observablehq.com/plot/) no build (com jsdom): o SVG sai pronto no HTML, sem JS extra no navegador |
 | Animações | [GSAP](https://gsap.com) + ScrollTrigger em `src/js/motion.js`: revelam o conteúdo ao rolar, uma vez só; desligadas com `prefers-reduced-motion` e sem JS o conteúdo aparece normalmente |
 | Qualidade | ESLint, Stylelint, Prettier e html-validate; checagem no pre-commit (husky + lint-staged); Lighthouse CI em todo PR (acessibilidade 100, SEO 100, boas práticas ≥ 95, desempenho ≥ 95) |
+| Idiomas | Português em `/` e inglês em `/en/` (seletor PT/EN na nav, `hreflang`). Textos de interface em `src/js/render/i18n.js`; conteúdo em blocos `"en"` dos JSONs e `case.en.md` |
 | SEO | Meta tags e Open Graph por página, imagem de compartilhamento (`public/og-image.png`, fonte em `scripts/og/`), dados estruturados `Person`, `sitemap.xml` e `robots.txt` gerados no build |
 | Analytics | [GoatCounter](https://www.goatcounter.com) (sem cookies), ligado só quando `analytics.goatcounter` do `profile.json` tem o código do site |
 | CI/CD | GitHub Actions: CI em todo PR; deploy no GitHub Pages a cada push na `main`, uma vez por dia e manual, trazendo antes os projetos dos repositórios com o tópico `portfolio` |
@@ -64,7 +65,7 @@ npm run dev        # abre em http://localhost:5173
 ├── public/               # copiado como está: CNAME, fontes
 ├── scripts/
 │   ├── sync-projects.mjs # busca repos com o tópico portfolio e baixa portfolio/
-│   └── build-cases.mjs   # gera projetos/<slug>/index.html (pasta ignorada pelo git)
+│   └── build-cases.mjs   # gera projetos/<slug>/ e en/projetos/<slug>/ (pastas ignoradas pelo git)
 ├── src/
 │   ├── main.js           # importa os estilos, o filtro e as animações
 │   ├── js/render/        # funções que transformam os JSONs em HTML (no build): perfil, cards, case, gráficos
@@ -73,6 +74,7 @@ npm run dev        # abre em http://localhost:5173
 │       ├── tokens.css    # cores, tipografia e espaçamentos (fonte da verdade)
 │       ├── base.css      # reset, tipografia, container, seções
 │       └── components/   # um arquivo por componente (nav, card, chart...)
+├── en/index.html         # home em inglês (mesmos marcadores)
 ├── index.html            # home, com marcadores {{campo}}, <!-- render:bloco --> e <!-- include:parte -->
 └── vite.config.js        # plugin que injeta os JSONs no HTML
 ```

@@ -1,15 +1,13 @@
 <section id="contato" class="section contact" aria-labelledby="titulo-contato">
   <div class="container flow">
-    <h2 id="titulo-contato" class="contact__title">
-      Tem um problema que os dados podem responder?
-    </h2>
+    <h2 id="titulo-contato" class="contact__title">{{t.contactTitle}}</h2>
     <p>
       <a class="contact__email" href="mailto:{{email}}">{{email}}</a>
     </p>
     <p class="btn-row">
       <a class="btn btn--on-dark" href="{{links.github}}">GitHub</a>
       <a class="btn btn--on-dark" href="{{links.linkedin}}">LinkedIn</a>
-      <a class="btn btn--light" href="{{links.cv}}">Baixar CV (PDF)</a>
+      <a class="btn btn--light" href="{{links.cv}}">{{t.cvLong}}</a>
     </p>
   </div>
 </section>

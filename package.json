@@ -10,7 +10,7 @@
     "lint": "npm run lint:js && npm run lint:css && npm run lint:html",
     "lint:js": "eslint .",
     "lint:css": "stylelint \"src/**/*.css\" --allow-empty-input",
-    "lint:html": "node scripts/build-cases.mjs && html-validate index.html src/templates/case.html projetos",
+    "lint:html": "node scripts/build-cases.mjs && html-validate index.html en/index.html src/templates/case.html projetos en/projetos",
     "format": "prettier --write \"**/*.{js,mjs,css,html,json,yml}\"",
     "format:check": "prettier --check \"**/*.{js,mjs,css,html,json,yml}\"",
     "prepare": "husky",

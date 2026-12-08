@@ -168,5 +168,79 @@
   ],
   "analytics": {
     "goatcounter": ""
+  },
+  "en": {
+    "location": "Rio Grande, RS, Brazil",
+    "availability": "Open to remote work and relocation",
+    "skills": [
+      {
+        "group": "Data & analysis"
+      },
+      {
+        "group": "Machine & Deep Learning"
+      },
+      {
+        "group": "Engineering & tools"
+      },
+      {
+        "group": "Visualization & communication",
+        "items": ["Power BI", "LaTeX", "Scientific papers (IEEE)", "Advanced English"]
+      }
+    ],
+    "experience": [
+      {
+        "period": "2024 — present",
+        "title": "Deep Learning Researcher and Developer",
+        "text": "3 multichannel CNN architectures in TensorFlow/Keras, with PCC 0.77 on a public benchmark and up to 62% lower convergence variance than the baseline (40 independent runs, Welch's t-test and Cohen's d)."
+      },
+      {
+        "title": "Python and NLP Developer (internship)",
+        "text": "Pipeline that turned 520k raw sentences into 92k bilingual pairs, plus a T5 model for Portuguese→Libras (Brazilian Sign Language) translation with 75.32% BLEU. The work led to 2 IEEE papers."
+      },
+      {
+        "title": "Python Developer",
+        "text": "Autonomous navigation for a mobile robot in Python/MicroPython. The new sensor calibration eliminated the failures that kept the robot from completing the course."
+      }
+    ],
+    "education": [
+      {
+        "title": "MSc in Computer Engineering",
+        "text": "Deep Learning applied to protein–ligand binding affinity prediction (OnionNet)."
+      },
+      {
+        "title": "BSc in Computer Engineering",
+        "text": "Final project: NLP as a tool to support the deaf community."
+      }
+    ],
+    "publications": [
+      {},
+      {},
+      {
+        "title": "Neural network scoring function for protein–ligand binding affinity prediction",
+        "venue": "Presentation · 24th University Research Showcase (MPU), FURG"
+      }
+    ],
+    "certifications": [
+      {},
+      {},
+      {},
+      {
+        "name": "Cloud Fundamentals"
+      },
+      {
+        "name": "English reading proficiency (graduate level)"
+      },
+      {
+        "name": "Introduction to Programming for Bioinformatics with Python"
+      },
+      {},
+      {
+        "name": "Python Programming from Basic to Advanced"
+      },
+      {
+        "name": "Industry 4.0 Training (EMBRAPII)"
+      },
+      {}
+    ]
   }
 }

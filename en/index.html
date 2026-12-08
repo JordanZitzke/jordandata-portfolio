@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jordan Pinho — Data Analytics, Data Science and Machine Learning</title>
+    <meta
+      name="description"
+      content="Portfolio of Jordan Zitzke Pinho: Data Analytics, Data Science and Machine Learning projects, from pipeline to dashboard."
+    />
+    <link rel="canonical" href="{{siteUrl}}/en/" />
+    <meta property="og:type" content="profile" />
+    <meta
+      property="og:title"
+      content="Jordan Pinho — Data Analytics, Data Science and Machine Learning"
+    />
+    <meta
+      property="og:description"
+      content="Data Analytics, Data Science and Machine Learning projects, from pipeline to dashboard."
+    />
+    <meta property="og:url" content="{{siteUrl}}/en/" />
+    <!-- include:head -->
+    <!-- render:personJsonLd -->
+  </head>
+  <body>
+    <!-- include:header -->
+
+    <main>
+      <section class="hero" aria-labelledby="titulo">
+        <div class="container hero__grid">
+          <div class="flow">
+            <p class="section-label section-label--muted">
+              Data Analytics · Data Science · Machine Learning
+            </p>
+            <h1 id="titulo" class="hero__title">I turn raw data into decisions you can defend.</h1>
+            <p class="hero__lead">
+              MSc in Computer Engineering from FURG, focused on Deep Learning. I build from pipeline
+              to dashboard: SQL, modeling, deployment and the story the numbers tell.
+            </p>
+            <p class="btn-row">
+              <a class="btn btn--primary" href="#projetos">See projects</a>
+              <a class="btn btn--secondary" href="#contato">Get in touch</a>
+            </p>
+            <p class="hero__available">
+              <span class="status-chip status-chip--done">{{availability}}</span>
+            </p>
+          </div>
+
+          <dl class="facts">
+            <div class="facts__item">
+              <dt class="facts__label">Master’s</dt>
+              <dd class="facts__value">FURG · 2026</dd>
+            </div>
+            <div class="facts__item">
+              <dt class="facts__label">Focus</dt>
+              <dd class="facts__value">DL · ML · BI</dd>
+            </div>
+            <div class="facts__item">
+              <dt class="facts__label">Work</dt>
+              <dd class="facts__value">Remote or relocation</dd>
+            </div>
+            <div class="facts__item">
+              <dt class="facts__label">Based in</dt>
+              <dd class="facts__value">{{location}}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="projetos" class="section section--surface" aria-labelledby="titulo-projetos">
+        <div class="container">
+          <header class="section-head">
+            <p class="section-label"><span class="num">01</span> — Projects</p>
+            <h2 id="titulo-projetos">Every project starts with a business question.</h2>
+          </header>
+
+          <!-- render:projects -->
+        </div>
+      </section>
+
+      <section id="como-funciona" class="section" aria-labelledby="titulo-case">
+        <div class="container">
+          <header class="section-head">
+            <p class="section-label"><span class="num">02</span> — How each case is told</p>
+            <h2 id="titulo-case">
+              From problem to impact, with the finding right in the chart title.
+            </h2>
+          </header>
+
+          <div class="case-model">
+            <ol class="pace">
+              <li>
+                <p class="pace__step">P · Plan</p>
+                <h3 class="pace__title">Problem and business question</h3>
+                <p class="pace__text">Who decides what with this answer.</p>
+              </li>
+              <li>
+                <p class="pace__step">A · Analyze</p>
+                <h3 class="pace__title">Data and cleaning</h3>
+                <p class="pace__text">Source, volume, issues found.</p>
+              </li>
+              <li>
+                <p class="pace__step">C · Construct</p>
+                <h3 class="pace__title">Method and model</h3>
+                <p class="pace__text">Baseline, chosen metric and why.</p>
+              </li>
+              <li>
+                <p class="pace__step">E · Execute</p>
+                <h3 class="pace__title">Findings, recommendation and next steps</h3>
+                <p class="pace__text">What changes in the decision, and the limitations.</p>
+              </li>
+            </ol>
+
+            <figure class="chart">
+              <figcaption>
+                <p class="chart__title">
+                  [Finding written as a sentence: e.g. “Mileage weighs more on price than the model
+                  year”]
+                </p>
+                <p class="chart__subtitle">
+                  Feature importance in the price model · illustrative data
+                </p>
+              </figcaption>
+
+              <div
+                class="chart__plot"
+                role="img"
+                aria-label="Bar chart with illustrative data: Mileage 0.31; Model year 0.23; Brand 0.17; Power 0.12; Fuel 0.09; Transmission 0.05."
+              >
+                <ul class="bars" style="--max: 0.31">
+                  <li class="bars__row bars__row--highlight">
+                    <span>Mileage</span>
+                    <span class="bars__track">
+                      <span class="bars__bar" style="--v: 0.31"></span>
+                      <span class="bars__value">0.31</span>
+                    </span>
+                  </li>
+                  <li class="bars__row">
+                    <span>Model year</span>
+                    <span class="bars__track">
+                      <span class="bars__bar" style="--v: 0.23"></span>
+                      <span class="bars__value">0.23</span>
+                    </span>
+                  </li>
+                  <li class="bars__row">
+                    <span>Brand</span>
+                    <span class="bars__track">
+                      <span class="bars__bar" style="--v: 0.17"></span>
+                      <span class="bars__value">0.17</span>
+                    </span>
+                  </li>
+                  <li class="bars__row">
+                    <span>Power</span>
+                    <span class="bars__track">
+                      <span class="bars__bar" style="--v: 0.12"></span>
+                      <span class="bars__value">0.12</span>
+                    </span>
+                  </li>
+                  <li class="bars__row">
+                    <span>Fuel</span>
+                    <span class="bars__track">
+                      <span class="bars__bar" style="--v: 0.09"></span>
+                      <span class="bars__value">0.09</span>
+                    </span>
+                  </li>
+                  <li class="bars__row">
+                    <span>Transmission</span>
+                    <span class="bars__track">
+                      <span class="bars__bar" style="--v: 0.05"></span>
+                      <span class="bars__value">0.05</span>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <p class="chart__note">
+                <strong>Recommendation:</strong> [what the business should do with this, in one or
+                two sentences]
+              </p>
+              <p class="chart__source">Source: illustrative data, only to show the case format.</p>
+              <details class="chart__table">
+                <summary>View data as a table</summary>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Feature</th>
+                      <th scope="col">Importance</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Mileage</td>
+                      <td>0.31</td>
+                    </tr>
+                    <tr>
+                      <td>Model year</td>
+                      <td>0.23</td>
+                    </tr>
+                    <tr>
+                      <td>Brand</td>
+                      <td>0.17</td>
+                    </tr>
+                    <tr>
+                      <td>Power</td>
+                      <td>0.12</td>
+                    </tr>
+                    <tr>
+                      <td>Fuel</td>
+                      <td>0.09</td>
+                    </tr>
+                    <tr>
+                      <td>Transmission</td>
+                      <td>0.05</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </details>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="habilidades" class="section section--surface" aria-labelledby="titulo-hab">
+        <div class="container">
+          <header class="section-head">
+            <p class="section-label"><span class="num">03</span> — Skills</p>
+            <h2 id="titulo-hab">Tools I have used in research and work.</h2>
+          </header>
+          <!-- render:skills -->
+        </div>
+      </section>
+
+      <section id="experiencia" class="section" aria-labelledby="titulo-exp">
+        <div class="container">
+          <header class="section-head">
+            <p class="section-label"><span class="num">04</span> — Experience &amp; education</p>
+            <h2 id="titulo-exp">Background</h2>
+          </header>
+
+          <div class="trajectory">
+            <section aria-labelledby="titulo-exp-trab">
+              <h3 id="titulo-exp-trab" class="trajectory__title">Experience</h3>
+              <!-- render:experience -->
+            </section>
+
+            <section aria-labelledby="titulo-exp-form">
+              <h3 id="titulo-exp-form" class="trajectory__title">Education</h3>
+              <!-- render:education -->
+            </section>
+
+            <section aria-labelledby="titulo-exp-pub">
+              <h3 id="titulo-exp-pub" class="trajectory__title">Publications</h3>
+              <!-- render:publications -->
+            </section>
+
+            <details class="disclosure">
+              <summary class="btn btn--secondary">Certifications and courses</summary>
+              <!-- render:certifications -->
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- include:contact -->
+    </main>
+
+    <!-- include:footer -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
