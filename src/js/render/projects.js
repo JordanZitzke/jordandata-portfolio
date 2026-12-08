@@ -5,6 +5,8 @@
  */
 
 import { escapeHtml, PLACEHOLDER } from './profile.js';
+import { join } from 'node:path';
+import { plotCover } from './cover.js';
 
 const TRACKS = {
   analytics: 'Análise de Dados',
@@ -54,7 +56,7 @@ export function loadProjects(list) {
     .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
 }
 
-// Miniaturas provisórias (decorativas). Na Etapa 4.3 vêm de dados reais com o Observable Plot.
+// Miniaturas provisórias (decorativas), usadas enquanto o projeto não tem CSV em "cover.data".
 const COVERS = {
   line: `
     <path class="cover__context" d="M0 14C60 40 100 66 160 78S260 90 300 92" />
@@ -82,14 +84,16 @@ const COVERS = {
       .join('')}`,
 };
 
-function cover(project) {
-  const shape = COVERS[project.cover?.type] ?? COVERS.line;
+function cover(project, dataDir) {
+  const svg =
+    plotCover(project, join(dataDir, project.slug)) ??
+    `<svg viewBox="0 0 300 100" preserveAspectRatio="none">
+        <path class="cover__axis" d="M0 98H300" />
+        ${COVERS[project.cover?.type] ?? COVERS.line}
+      </svg>`;
   return `
     <div class="card__cover" aria-hidden="true">
-      <svg viewBox="0 0 300 100" preserveAspectRatio="none">
-        <path class="cover__axis" d="M0 98H300" />
-        ${shape}
-      </svg>
+      ${svg}
     </div>`;
 }
 
@@ -101,7 +105,7 @@ function finding(project) {
   return PLACEHOLDER;
 }
 
-function card(project) {
+function card(project, dataDir) {
   const status = STATUS[project.status];
   const statusText = project.progress
     ? `${status.label} · ${escapeHtml(project.progress)}`
@@ -111,7 +115,7 @@ function card(project) {
 
   return `
     <article class="card" data-track="${project.track}">
-      ${cover(project)}
+      ${cover(project, dataDir)}
       <div class="card__body">
         <div class="card__meta">
           <span class="status-chip status-chip--neutral">${TRACKS[project.track]}</span>
@@ -143,14 +147,17 @@ function filter(list) {
   return `<div class="filter" role="tablist" aria-label="Filtrar projetos por trilha" hidden>${tabs.join('')}</div>`;
 }
 
-/** Bloco <!-- render:projects --> do index.html */
-export function projects(list) {
+/**
+ * Bloco <!-- render:projects --> do index.html.
+ * dataDir: pasta com os dados de cada projeto (data/projects/<slug>/).
+ */
+export function projects(list, dataDir) {
   if (list.length === 0) {
     return '<p class="card__text">Nenhum projeto publicado ainda.</p>';
   }
   const html = `
     ${filter(list)}
-    <div class="cards" id="lista-projetos">${list.map(card).join('')}</div>`;
+    <div class="cards" id="lista-projetos">${list.map((p) => card(p, dataDir)).join('')}</div>`;
   // Tira espaços no fim das linhas que os templates deixam (html-validate reclama)
   return html.trim().replace(/[ \t]+$/gm, '');
 }
