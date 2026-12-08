@@ -110,6 +110,11 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
+/* "hidden" sempre esconde, mesmo em componentes com display próprio (ex.: .card) */
+[hidden] {
+  display: none !important;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
