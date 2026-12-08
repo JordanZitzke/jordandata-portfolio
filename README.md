@@ -13,7 +13,7 @@ O site tem um objetivo: mostrar, em menos de 30 segundos, como cada projeto part
 | Parte | Ferramenta |
 |---|---|
 | Site | HTML, CSS e JavaScript puros, empacotados com [Vite](https://vite.dev) |
-| Conteúdo | `data/profile.json`, convertido em HTML no build (o site funciona sem JavaScript) |
+| Conteúdo | `data/profile.json` e `data/projects.local.json`, convertidos em HTML no build (o site funciona sem JavaScript) |
 | Qualidade | ESLint, Stylelint, Prettier e html-validate; checagem no pre-commit (husky + lint-staged) |
 | CI/CD | GitHub Actions: CI em todo PR; deploy automático no GitHub Pages a cada push na `main` |
 | Hospedagem | GitHub Pages com domínio próprio (DNS no Registro.br) |
@@ -52,18 +52,19 @@ npm run dev        # abre em http://localhost:5173
 │   ├── ci.yml            # lint + formatação + build em todo PR
 │   └── deploy.yml        # build + publicação no GitHub Pages (push na main)
 ├── data/
-│   └── profile.json      # nome, links, habilidades, experiência, publicações, cursos
+│   ├── profile.json      # nome, links, habilidades, experiência, publicações, cursos
+│   └── projects.local.json # projetos (cards), validados no build
 ├── docs/                 # tutoriais de manutenção
 ├── public/               # copiado como está: CNAME, fontes
 ├── src/
 │   ├── main.js           # importa os estilos
-│   ├── js/render/        # funções que transformam o profile.json em HTML (no build)
+│   ├── js/render/        # funções que transformam os JSONs em HTML (no build)
 │   └── styles/
 │       ├── tokens.css    # cores, tipografia e espaçamentos (fonte da verdade)
 │       ├── base.css      # reset, tipografia, container, seções
 │       └── components/   # um arquivo por componente (nav, card, chart...)
 ├── index.html            # página única, com marcadores {{campo}} e <!-- render:bloco -->
-└── vite.config.js        # plugin que injeta o profile.json no HTML
+└── vite.config.js        # plugin que injeta os JSONs no HTML
 ```
 
 ### Como o conteúdo chega na página

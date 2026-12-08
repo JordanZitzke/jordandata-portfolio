@@ -4,8 +4,8 @@ Este tutorial muda conforme o site evolui. Veja em que fase o site está:
 
 | Fase | Como o projeto entra | Status |
 |---|---|---|
-| **Hoje** | Card escrito à mão no `index.html` | ✅ em uso |
-| Etapa 4 | Um objeto no `data/projects.local.json` | a fazer |
+| Antes | Card escrito à mão no `index.html` | substituído |
+| **Hoje** (Etapa 4) | Um objeto no `data/projects.local.json` | ✅ em uso |
 | Etapa 7 | Automático: repositório com o tópico `portfolio` + pasta `portfolio/` | a fazer |
 
 Quando uma fase nova entrar, este arquivo é atualizado no mesmo PR.
@@ -25,7 +25,9 @@ Recrutadores leem o card em poucos segundos. Responda estas perguntas antes de m
 
 ---
 
-## Hoje: editar o card no `index.html`
+## Hoje: um objeto no `data/projects.local.json`
+
+Os cards são gerados no build a partir desse arquivo (código em `src/js/render/projects.js`). Não precisa mexer no HTML.
 
 ### 1. Criar a branch
 
@@ -34,66 +36,68 @@ git switch main && git pull
 git switch -c feat/projeto-<nome-curto>
 ```
 
-### 2. Copiar um card existente
+### 2. Acrescentar o projeto na lista
 
-No `index.html`, procure a seção `<section id="projetos"`. Cada projeto é um bloco `<article class="card">…</article>` dentro de `<div class="cards">`. Copie um bloco inteiro e cole logo depois do último.
+Abra `data/projects.local.json`, copie um objeto inteiro (de `{` até `}`), cole no fim da lista (lembre da vírgula entre os objetos) e edite:
 
-Modelo comentado:
-
-```html
-<article class="card">
-  <!-- Miniatura: SVG simples, decorativo (aria-hidden) -->
-  <div class="card__cover" aria-hidden="true">
-    <svg viewBox="0 0 300 100" preserveAspectRatio="none">
-      <path class="cover__axis" d="M0 98H300" />
-      <!-- desenho do gráfico; veja "Miniaturas" abaixo -->
-    </svg>
-  </div>
-  <div class="card__body">
-    <div class="card__meta">
-      <!-- Trilha -->
-      <span class="status-chip status-chip--neutral">Ciência de Dados</span>
-      <!-- Status: --progress (laranja) ou --done (verde) -->
-      <span class="status-chip status-chip--progress">Em andamento · Sprint 1/4</span>
-    </div>
-    <h3 class="card__title">Nome do projeto</h3>
-    <p class="card__text">Pergunta de negócio + uma frase sobre o que foi feito.</p>
-    <p class="card__finding"><strong>Achado principal:</strong> [preencher]</p>
-    <ul class="card__stack">
-      <li>Python</li>
-      <li>SQL</li>
-    </ul>
-  </div>
-</article>
+```json
+{
+  "slug": "nome-curto-sem-acento",
+  "title": "Nome do projeto",
+  "track": "analytics",
+  "status": "in-progress",
+  "progress": "Sprint 1/4",
+  "question": "Pergunta de negócio que o projeto responde?",
+  "summary": "Uma frase sobre o que foi feito (opcional).",
+  "finding": "",
+  "recommendation": "",
+  "stack": ["Python", "SQL"],
+  "links": { "repo": "", "dashboard": "", "api": "" },
+  "cover": { "type": "bar" },
+  "charts": [],
+  "featured": true,
+  "order": 4,
+  "updated": "2026-12-08"
+}
 ```
 
-### 3. Miniaturas
-
-O SVG usa um quadro de 300 × 100 (x vai de 0 a 300 e y de 0 a 100, com o 0 **no topo**). As classes já trazem as cores certas:
-
-| Classe | Uso | Cor |
+| Campo | Obrigatório | Valores / efeito no card |
 |---|---|---|
-| `cover__axis` | linha do eixo | cinza claro |
-| `cover__highlight` | série principal (linha) | azul de destaque |
-| `cover__context` | série de comparação (linha) | cinza |
-| `cover__bar--highlight` / `cover__bar` | barra destacada / barras comuns | azul / cinza |
-| `cover__dot` + `cover__trend` | pontos e linha de tendência | cinza / azul |
+| `slug` | sim | identificador único, vira a URL do case na Etapa 5 |
+| `title` | sim | título do card |
+| `track` | sim | `analytics` (Análise de Dados) ou `data-science` (Ciência de Dados) |
+| `status` | sim | `in-progress` (chip laranja) ou `done` (chip verde) |
+| `question` | sim | primeira frase do card |
+| `progress` | não | aparece no chip: "Em andamento · Sprint 1/4" |
+| `summary` | não | frase depois da pergunta |
+| `finding` | não | vazio mostra "[em andamento]"; se o projeto está `done` e vazio, mostra "[preencher]" e avisa no terminal |
+| `stack` | não | lista de tecnologias (só o que foi usado de verdade) |
+| `cover.type` | não | miniatura provisória: `line`, `bar` ou `scatter` |
+| `order` | não | posição do card (1 = primeiro) |
 
-Os 3 cards atuais servem de exemplo de linha, barras e dispersão. Copie o SVG do mais parecido e ajuste as coordenadas.
+`recommendation`, `links`, `charts`, `featured` e `updated` já ficam no arquivo porque serão usados nas próximas etapas (página do case, gráficos).
 
-### 4. Conferir
+Se um projeto estiver inválido (faltou campo obrigatório ou valor errado em `track`/`status`), ele **não aparece** e o terminal mostra o motivo, por exemplo:
+
+```
+[projetos] "meu-projeto" ignorado: falta "question"
+```
+
+O resto do site continua funcionando.
+
+### 3. Conferir
 
 ```bash
 npm run dev      # olhe o card em http://localhost:5173/#projetos
-npm run lint
+npm run build    # avisos de projeto aparecem aqui também
 ```
 
-Confira em tela larga e estreita: a grade de cards se reorganiza sozinha.
+O `npm run dev` recarrega a página sozinho quando você salva o JSON. Confira em tela larga e estreita: a grade de cards se reorganiza sozinha.
 
-### 5. Commit e PR
+### 4. Commit e PR
 
 ```bash
-git add index.html
+git add data/projects.local.json
 git commit -m "feat: adiciona projeto <nome>"
 git push -u origin feat/projeto-<nome-curto>
 ```
@@ -101,10 +105,6 @@ git push -u origin feat/projeto-<nome-curto>
 Abra o PR, espere o check **Lint e build** ficar verde e faça o merge. O deploy publica sozinho.
 
 ---
-
-## Etapa 4 (em breve): `data/projects.local.json`
-
-Os cards passam a ser gerados a partir de uma lista em JSON, no mesmo formato do `portfolio.json` descrito abaixo. Adicionar um projeto será acrescentar um objeto nessa lista, sem mexer no HTML.
 
 ## Etapa 7 (em breve): automático pelo GitHub
 
@@ -122,7 +122,7 @@ meu-projeto/
 
 3. O deploy diário do site encontra o repositório e monta o card e a página do case sozinho. Projeto com `portfolio.json` inválido é ignorado com um aviso, e o site não quebra.
 
-Exemplo de `portfolio.json`:
+O `portfolio.json` usa o mesmo formato dos objetos do `projects.local.json`. Exemplo:
 
 ```json
 {

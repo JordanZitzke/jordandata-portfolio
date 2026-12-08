@@ -2,13 +2,24 @@ import { defineConfig } from 'vite';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { escapeHtml, PLACEHOLDER, renderers } from './src/js/render/profile.js';
+import { loadProjects, projects } from './src/js/render/projects.js';
 
 const profilePath = fileURLToPath(new URL('./data/profile.json', import.meta.url));
+const projectsPath = fileURLToPath(new URL('./data/projects.local.json', import.meta.url));
+const watched = [profilePath, projectsPath];
+
+const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
+
+// Blocos <!-- render:nome --> do index.html: os do perfil + os cards de projetos
+const blocks = {
+  ...renderers,
+  projects: (data) => projects(data.projects),
+};
 
 /**
- * Preenche o index.html com data/profile.json, no build:
+ * Preenche o index.html com data/profile.json e data/projects.local.json, no build:
  * - {{caminho.no.json}} vira o valor do campo (ex.: {{links.github}});
- * - <!-- render:nome --> vira o bloco HTML gerado em src/js/render/profile.js.
+ * - <!-- render:nome --> vira o bloco HTML gerado em src/js/render/ (profile.js, projects.js).
  * O conteúdo já sai pronto no HTML (funciona sem JS).
  * Campo vazio ou ausente vira "[preencher]" e gera um aviso no terminal.
  */
@@ -16,20 +27,21 @@ function profileData() {
   return {
     name: 'profile-data',
     configureServer(server) {
-      server.watcher.add(profilePath);
+      server.watcher.add(watched);
       server.watcher.on('change', (file) => {
-        if (file === profilePath) server.ws.send({ type: 'full-reload' });
+        if (watched.includes(file)) server.ws.send({ type: 'full-reload' });
       });
     },
     transformIndexHtml(html) {
       const profile = {
-        ...JSON.parse(readFileSync(profilePath, 'utf8')),
+        ...readJson(profilePath),
+        projects: loadProjects(readJson(projectsPath)),
         year: new Date().getFullYear(),
       };
 
       return html
         .replace(/<!--\s*render:(\w+)\s*-->/g, (match, name) => {
-          const render = renderers[name];
+          const render = blocks[name];
           if (!render) {
             console.warn(`[profile] bloco "render:${name}" não existe`);
             return match;

@@ -1,0 +1,136 @@
+/**
+ * Valida os projetos de data/projects.local.json e monta os cards em HTML.
+ * Roda no build (plugin em vite.config.js), então os cards já saem prontos no HTML.
+ * Projeto inválido é ignorado com aviso no terminal, sem quebrar o build.
+ */
+
+import { escapeHtml, PLACEHOLDER } from './profile.js';
+
+const TRACKS = {
+  analytics: 'Análise de Dados',
+  'data-science': 'Ciência de Dados',
+};
+
+const STATUS = {
+  'in-progress': { label: 'Em andamento', modifier: 'progress' },
+  done: { label: 'Concluído', modifier: 'done' },
+};
+
+const REQUIRED = ['slug', 'title', 'track', 'status', 'question'];
+
+/** Devolve a lista de erros do projeto (vazia = válido). */
+export function validateProject(project) {
+  if (typeof project !== 'object' || project === null) return ['não é um objeto'];
+
+  const errors = REQUIRED.filter((key) => !project[key]).map((key) => `falta "${key}"`);
+
+  if (project.track && !TRACKS[project.track]) {
+    errors.push(`"track" deve ser ${Object.keys(TRACKS).join(' ou ')}`);
+  }
+  if (project.status && !STATUS[project.status]) {
+    errors.push(`"status" deve ser ${Object.keys(STATUS).join(' ou ')}`);
+  }
+  if (project.stack !== undefined && !Array.isArray(project.stack)) {
+    errors.push('"stack" deve ser uma lista');
+  }
+  return errors;
+}
+
+/** Filtra os válidos (avisando dos inválidos) e ordena por "order". */
+export function loadProjects(list) {
+  if (!Array.isArray(list)) {
+    console.warn('[projetos] data/projects.local.json deve ser uma lista');
+    return [];
+  }
+  return list
+    .filter((project, i) => {
+      const errors = validateProject(project);
+      if (errors.length) {
+        const name = project?.slug ?? `item ${i}`;
+        console.warn(`[projetos] "${name}" ignorado: ${errors.join('; ')}`);
+      }
+      return errors.length === 0;
+    })
+    .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
+}
+
+// Miniaturas provisórias (decorativas). Na Etapa 4.3 vêm de dados reais com o Observable Plot.
+const COVERS = {
+  line: `
+    <path class="cover__context" d="M0 14C60 40 100 66 160 78S260 90 300 92" />
+    <path class="cover__highlight" d="M0 8C60 26 100 46 160 58S260 72 300 76" />`,
+  bar: [10, 22, 30, 38, 46, 56, 64, 76]
+    .map(
+      (y, i) =>
+        `<rect class="cover__bar${i === 0 ? '--highlight' : ''}" x="${4 + i * 38}" y="${y}" width="26" height="${98 - y}" />`,
+    )
+    .join(''),
+  scatter: `
+    <path class="cover__trend" d="M10 92L290 8" />
+    ${[
+      [40, 80],
+      [70, 76],
+      [100, 62],
+      [130, 58],
+      [160, 44],
+      [190, 48],
+      [220, 30],
+      [250, 26],
+      [280, 14],
+    ]
+      .map(([cx, cy]) => `<circle class="cover__dot" cx="${cx}" cy="${cy}" r="4" />`)
+      .join('')}`,
+};
+
+function cover(project) {
+  const shape = COVERS[project.cover?.type] ?? COVERS.line;
+  return `
+    <div class="card__cover" aria-hidden="true">
+      <svg viewBox="0 0 300 100" preserveAspectRatio="none">
+        <path class="cover__axis" d="M0 98H300" />
+        ${shape}
+      </svg>
+    </div>`;
+}
+
+function finding(project) {
+  if (project.finding) return escapeHtml(project.finding);
+  // Regra do CLAUDE.md: sem achado, projeto em andamento mostra "[em andamento]"
+  if (project.status === 'in-progress') return '[em andamento]';
+  console.warn(`[projetos] "${project.slug}" está concluído, mas sem "finding"`);
+  return PLACEHOLDER;
+}
+
+function card(project) {
+  const status = STATUS[project.status];
+  const statusText = project.progress
+    ? `${status.label} · ${escapeHtml(project.progress)}`
+    : status.label;
+  const text = [project.question, project.summary].filter(Boolean).map(escapeHtml).join(' ');
+  const stack = (project.stack ?? []).map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+
+  return `
+    <article class="card" data-track="${project.track}">
+      ${cover(project)}
+      <div class="card__body">
+        <div class="card__meta">
+          <span class="status-chip status-chip--neutral">${TRACKS[project.track]}</span>
+          <span class="status-chip status-chip--${status.modifier}">${statusText}</span>
+        </div>
+        <h3 class="card__title">${escapeHtml(project.title)}</h3>
+        <p class="card__text">${text}</p>
+        <p class="card__finding"><strong>Achado principal:</strong> ${finding(project)}</p>
+        ${stack ? `<ul class="card__stack">${stack}</ul>` : ''}
+      </div>
+    </article>`;
+}
+
+/** Bloco <!-- render:projects --> do index.html */
+export function projects(list) {
+  if (list.length === 0) {
+    return '<p class="card__text">Nenhum projeto publicado ainda.</p>';
+  }
+  const html = `<div class="cards">${list.map(card).join('')}</div>`;
+  // Tira espaços no fim das linhas que os templates deixam (html-validate reclama)
+  return html.replace(/[ \t]+$/gm, '');
+}
