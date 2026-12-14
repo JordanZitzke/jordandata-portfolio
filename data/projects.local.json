@@ -72,9 +72,38 @@
       "api": ""
     },
     "cover": {
-      "type": "scatter"
+      "type": "bar",
+      "data": "charts/benchmark.csv",
+      "x": "metodo",
+      "y": "r",
+      "highlight": "Este trabalho (ensemble)"
     },
-    "charts": [],
+    "charts": [
+      {
+        "id": "ruido",
+        "title": "O acaso do treino muda o R 8 vezes mais que a melhor modificação",
+        "subtitle": "Diferença de correlação (R) no CASF-2016: variação entre as 10 execuções do Baseline, ganho do ensemble e melhor ganho médio de uma modificação",
+        "type": "barX",
+        "data": "charts/ruido.csv",
+        "x": "delta_r",
+        "y": "comparacao",
+        "highlight": "Variação entre execuções (Baseline)",
+        "format": "decimal3",
+        "source": "Dissertação de mestrado (FURG, 2026), 10 execuções por configuração"
+      },
+      {
+        "id": "benchmark",
+        "title": "O ensemble fica perto do estado da arte e bem acima das ferramentas clássicas",
+        "subtitle": "Correlação de Pearson (R) no CASF-2016, scoring power, 285 complexos",
+        "type": "barX",
+        "data": "charts/benchmark.csv",
+        "x": "r",
+        "y": "metodo",
+        "highlight": "Este trabalho (ensemble)",
+        "format": "decimal3",
+        "source": "CASF-2016 (protocolo oficial); valores dos outros métodos publicados no benchmark"
+      }
+    ],
     "featured": true,
     "order": 3,
     "updated": "2026-12-11",
@@ -82,7 +111,32 @@
       "title": "Protein–ligand binding affinity with OnionNet",
       "question": "Does enriching a CNN input with molecular interactions improve protein–ligand affinity prediction, the ranking that decides which drug candidates go to the lab?",
       "finding": "No: none of the 4 changes stood out from training noise (Welch t-test, all p > 0.50). What did help was averaging the 10 models already trained: +0.016 to +0.021 in R across all 5 configurations, reaching R = 0.792 on CASF-2016 (AutoDock Vina: 0.604).",
-      "recommendation": "Compare models over several runs with a statistical test, not a single run, and use the models that analysis already requires as an ensemble, a gain at no extra training cost. Next step: handle rare counts before scaling and test per-atom weights (partial charges)."
+      "recommendation": "Compare models over several runs with a statistical test, not a single run, and use the models that analysis already requires as an ensemble, a gain at no extra training cost. Next step: handle rare counts before scaling and test per-atom weights (partial charges).",
+      "cover": {
+        "data": "charts/benchmark.en.csv",
+        "x": "method",
+        "highlight": "This work (ensemble)"
+      },
+      "charts": [
+        {
+          "id": "ruido",
+          "title": "Training luck moves R 8 times more than the best change",
+          "subtitle": "Correlation (R) difference on CASF-2016: spread across the 10 Baseline runs, ensemble gain and best mean gain of a change",
+          "data": "charts/ruido.en.csv",
+          "y": "comparison",
+          "highlight": "Spread across runs (Baseline)",
+          "source": "Master’s thesis (FURG, 2026), 10 runs per configuration"
+        },
+        {
+          "id": "benchmark",
+          "title": "The ensemble is close to the state of the art and well above classic tools",
+          "subtitle": "Pearson correlation (R) on CASF-2016, scoring power, 285 complexes",
+          "data": "charts/benchmark.en.csv",
+          "y": "method",
+          "highlight": "This work (ensemble)",
+          "source": "CASF-2016 (official protocol); other methods’ values as published in the benchmark"
+        }
+      ]
     }
   }
 ]

@@ -1,0 +1,4 @@
+comparacao,delta_r
+Variação entre execuções (Baseline),0.049
+Ganho do ensemble (Baseline),0.020
+Melhor modificação (MergeDense),0.006

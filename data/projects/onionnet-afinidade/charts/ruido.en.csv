@@ -1,0 +1,4 @@
+comparison,delta_r
+Spread across runs (Baseline),0.049
+Ensemble gain (Baseline),0.020
+Best change (MergeDense),0.006
