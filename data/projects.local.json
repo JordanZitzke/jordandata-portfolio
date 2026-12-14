@@ -61,13 +61,13 @@
     "track": "data-science",
     "status": "done",
     "progress": "",
-    "question": "Pesquisa do mestrado: modificações na arquitetura OnionNet para prever afinidade de ligação a partir de estruturas 3D.",
+    "question": "Enriquecer a entrada de uma CNN com interações moleculares melhora a previsão de afinidade proteína-ligante, o ranking que decide quais candidatos a fármaco vão para o laboratório?",
     "summary": "",
-    "finding": "",
-    "recommendation": "",
-    "stack": ["Python", "TensorFlow/Keras", "CNN", "LaTeX"],
+    "finding": "Não: nenhuma das 4 modificações se separou do ruído de treinamento (teste de Welch, todos p > 0,50). O que melhorou foi tirar a média dos 10 modelos já treinados: +0,016 a +0,021 em R nas 5 configurações, chegando a R = 0,792 no CASF-2016 (AutoDock Vina: 0,604).",
+    "recommendation": "Comparar modelos com várias execuções e teste estatístico, não com uma execução só, e usar como ensemble os modelos que essa análise já exige, um ganho sem custo de treino. Próximo passo: tratar as contagens raras antes da padronização e testar pesos por átomo (cargas parciais).",
+    "stack": ["Python", "TensorFlow/Keras", "CNN", "SciPy", "MDTraj", "RDKit", "LaTeX"],
     "links": {
-      "repo": "",
+      "repo": "https://github.com/JordanZitzke/ZP-CNN-Pipeline",
       "dashboard": "",
       "api": ""
     },
@@ -77,10 +77,12 @@
     "charts": [],
     "featured": true,
     "order": 3,
-    "updated": "2026-12-08",
+    "updated": "2026-12-11",
     "en": {
       "title": "Protein–ligand binding affinity with OnionNet",
-      "question": "Master's research: changes to the OnionNet architecture to predict binding affinity from 3D structures."
+      "question": "Does enriching a CNN input with molecular interactions improve protein–ligand affinity prediction, the ranking that decides which drug candidates go to the lab?",
+      "finding": "No: none of the 4 changes stood out from training noise (Welch t-test, all p > 0.50). What did help was averaging the 10 models already trained: +0.016 to +0.021 in R across all 5 configurations, reaching R = 0.792 on CASF-2016 (AutoDock Vina: 0.604).",
+      "recommendation": "Compare models over several runs with a statistical test, not a single run, and use the models that analysis already requires as an ensemble, a gain at no extra training cost. Next step: handle rare counts before scaling and test per-atom weights (partial charges)."
     }
   }
 ]
