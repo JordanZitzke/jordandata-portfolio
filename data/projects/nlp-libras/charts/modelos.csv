@@ -1,0 +1,8 @@
+modelo,bleu
+"Helsinki-NLP, 30 mil pares",18.8
+"T5-small, 30 mil pares",56.4
+"Modelo 1, 120 mil pares",70.3
+"Modelo 2, 60 mil pares",73.8
+"Modelo 3, 120 mil pares",69.9
+"Modelo 4, 22 mil pares",71.0
+"Modelo 5 (final), 92 mil pares",75.3

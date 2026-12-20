@@ -1,0 +1,8 @@
+model,bleu
+"Helsinki-NLP, 30k pairs",18.8
+"T5-small, 30k pairs",56.4
+"Model 1, 120k pairs",70.3
+"Model 2, 60k pairs",73.8
+"Model 3, 120k pairs",69.9
+"Model 4, 22k pairs",71.0
+"Model 5 (final), 92k pairs",75.3
