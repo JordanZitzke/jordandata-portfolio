@@ -241,6 +241,21 @@
         "name": "Industry 4.0 Training (EMBRAPII)"
       },
       {}
+    ],
+    "about": {
+      "photoAlt": "Photo of Jordan Pinho, smiling, with a beard and a dark shirt",
+      "text": [
+        "I own a VW Beetle and love classic cars, I ride long distances on my bike and I'm passionate about the gym.",
+        "And, in general, analog things win me over."
+      ]
+    }
+  },
+  "about": {
+    "photo": "img/jordan.webp",
+    "photoAlt": "Foto de Jordan Pinho, sorrindo, de barba e camisa escura",
+    "text": [
+      "Sou dono de um Fusca e fã de carros antigos, ciclista de longas distâncias e apaixonado por academia.",
+      "E, no geral, coisas analógicas me ganham."
     ]
   }
 }

@@ -28,6 +28,7 @@ const ITEMS = [
   '.chart',
   '.skills__group',
   '.trajectory > *',
+  '.about',
   '.case-summary__item',
 ].join(', ');
 
