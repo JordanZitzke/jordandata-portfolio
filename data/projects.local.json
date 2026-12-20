@@ -138,5 +138,111 @@
         }
       ]
     }
+  },
+  {
+    "slug": "nlp-libras",
+    "title": "Tradução de fala para Libras com Transformers",
+    "track": "data-science",
+    "status": "done",
+    "progress": "",
+    "question": "Dá para traduzir a fala de uma aula para a gramática da Libras em tempo real, sem depender de um intérprete disponível?",
+    "summary": "Corpus bilíngue de 91.995 pares montado do zero, fine-tuning de um T5 e um pipeline concorrente de fala → texto → glosa.",
+    "finding": "Sim, com ressalvas: o T5 ajustado chegou a BLEU 75,3 contra as glosas do VLibras e traduziu 999 frases 6,4 vezes mais rápido (209 s contra 1.335 s). Do áudio à glosa, cada frase leva 3,1 s em média, e 74% desse tempo é reconhecimento de fala.",
+    "recommendation": "Investir primeiro na latência do reconhecimento de fala e em glosas validadas por intérpretes, não num modelo maior: a tradução já responde em menos de 1 s, e o teto de qualidade hoje é a referência gerada por regras.",
+    "stack": ["Python", "PyTorch", "Hugging Face Transformers", "T5", "faster-whisper", "NLTK"],
+    "links": {
+      "repo": "https://github.com/JordanZitzke/NLP-PT-BR-LIBRAS",
+      "dashboard": "",
+      "api": ""
+    },
+    "cover": {
+      "type": "bar",
+      "data": "charts/velocidade.csv",
+      "x": "metodo",
+      "y": "segundos",
+      "highlight": "Este trabalho (T5)"
+    },
+    "charts": [
+      {
+        "id": "modelos",
+        "title": "Ajustar o tokenizador e o corpus levou o BLEU de 56 para 75, mais do que somar dados",
+        "subtitle": "BLEU em 999 frases para cada modelo treinado, com o número de pares de treino",
+        "type": "barX",
+        "data": "charts/modelos.csv",
+        "x": "bleu",
+        "y": "modelo",
+        "highlight": "Modelo 5 (final), 92 mil pares",
+        "format": "decimal1",
+        "source": "TCC Engenharia de Computação (FURG, 2024), Tabela 2"
+      },
+      {
+        "id": "velocidade",
+        "title": "O modelo traduz 999 frases 6,4 vezes mais rápido que o VLibras",
+        "subtitle": "Tempo total, em segundos, para traduzir as mesmas 999 frases de português para glosa",
+        "type": "barX",
+        "data": "charts/velocidade.csv",
+        "x": "segundos",
+        "y": "metodo",
+        "highlight": "Este trabalho (T5)",
+        "format": "number",
+        "source": "TCC Engenharia de Computação (FURG, 2024), Tabela 3; VLibras: vlibras-translate 1.1.10"
+      },
+      {
+        "id": "latencia",
+        "title": "A fala, não a tradução, ocupa 74% do tempo do interpretador",
+        "subtitle": "Tempo médio por frase, em segundos, em cada etapa do interpretador em tempo real (5 frases)",
+        "type": "barX",
+        "data": "charts/latencia.csv",
+        "x": "segundos",
+        "y": "etapa",
+        "highlight": "Transcrição (fala → texto)",
+        "format": "number",
+        "source": "TCC Engenharia de Computação (FURG, 2024), Tabela 6"
+      }
+    ],
+    "featured": true,
+    "order": 4,
+    "updated": "2026-12-19",
+    "en": {
+      "title": "Translating speech into Libras with Transformers",
+      "question": "Can a lecture be translated into Brazilian Sign Language grammar in real time, without waiting for an available interpreter?",
+      "summary": "A 91,995-pair bilingual corpus built from scratch, a fine-tuned T5 and a concurrent speech → text → gloss pipeline.",
+      "finding": "Yes, with caveats: the fine-tuned T5 reached BLEU 75.3 against VLibras glosses and translated 999 sentences 6.4 times faster (209 s vs 1,335 s). From audio to gloss, each sentence takes 3.1 s on average, and 74% of that is speech recognition.",
+      "recommendation": "Invest first in speech recognition latency and in interpreter-validated glosses, not in a bigger model: translation already answers in under 1 s, and today the quality ceiling is the rule-generated reference.",
+      "cover": {
+        "data": "charts/velocidade.en.csv",
+        "x": "method",
+        "highlight": "This work (T5)"
+      },
+      "charts": [
+        {
+          "id": "modelos",
+          "title": "Fixing the tokenizer and the corpus took BLEU from 56 to 75, more than adding data",
+          "subtitle": "BLEU on 999 sentences for each trained model, with the number of training pairs",
+          "data": "charts/modelos.en.csv",
+          "y": "model",
+          "highlight": "Model 5 (final), 92k pairs",
+          "source": "Computer Engineering undergraduate thesis (FURG, 2024), Table 2"
+        },
+        {
+          "id": "velocidade",
+          "title": "The model translates 999 sentences 6.4 times faster than VLibras",
+          "subtitle": "Total time, in seconds, to translate the same 999 sentences from Portuguese into gloss",
+          "data": "charts/velocidade.en.csv",
+          "y": "method",
+          "highlight": "This work (T5)",
+          "source": "Computer Engineering undergraduate thesis (FURG, 2024), Table 3; VLibras: vlibras-translate 1.1.10"
+        },
+        {
+          "id": "latencia",
+          "title": "Speech, not translation, takes 74% of the interpreter's time",
+          "subtitle": "Mean time per sentence, in seconds, at each stage of the real-time interpreter (5 sentences)",
+          "data": "charts/latencia.en.csv",
+          "y": "stage",
+          "highlight": "Transcription (speech → text)",
+          "source": "Computer Engineering undergraduate thesis (FURG, 2024), Table 6"
+        }
+      ]
+    }
   }
 ]

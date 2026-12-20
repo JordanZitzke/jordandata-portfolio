@@ -7,7 +7,7 @@
  * Configuração (em "charts" do projeto):
  *   { "id", "title", "subtitle", "type": "barX" | "barY" | "line" | "scatter",
  *     "data": "charts/arquivo.csv", "x", "y", "z" (opcional, line),
- *     "highlight" (valor destacado), "format": "number" | "decimal3" | "percent" | "brl", "source" }
+ *     "highlight" (valor destacado), "format": "number" | "decimal1" | "decimal3" | "percent" | "brl", "source" }
  */
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -31,6 +31,8 @@ const TYPES = ['barX', 'barY', 'line', 'scatter'];
 
 const FORMAT_OPTIONS = {
   number: { maximumFractionDigits: 2 },
+  // BLEU e afins: 1 casa fixa, para 71,0 não virar 71
+  decimal1: { minimumFractionDigits: 1, maximumFractionDigits: 1 },
   // Métricas de modelo (R, RMSE): 3 casas fixas, para 0,604 não virar 0,6
   decimal3: { minimumFractionDigits: 3, maximumFractionDigits: 3 },
   percent: { style: 'percent', maximumFractionDigits: 1 },
