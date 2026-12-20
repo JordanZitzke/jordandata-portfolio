@@ -1,0 +1,34 @@
+/* Sobre mim: foto redonda à esquerda, texto curto à direita */
+.about {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: center;
+  max-width: 760px;
+}
+
+.about__photo {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: var(--border);
+}
+
+.about__text {
+  color: var(--color-ink-2);
+  font-size: var(--fs-19);
+  line-height: var(--lh-body);
+}
+
+@media (width < 600px) {
+  .about {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .about__photo {
+    width: 120px;
+    height: 120px;
+  }
+}

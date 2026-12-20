@@ -117,6 +117,18 @@ function analytics(profile) {
   return `<script data-goatcounter="https://${code}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`;
 }
 
+/** Sobre mim: foto + parágrafos curtos (profile.about) */
+function about(profile) {
+  const a = profile.about ?? {};
+  const text = (a.text ?? []).length
+    ? a.text.map((t) => `<p>${escapeHtml(t)}</p>`).join('')
+    : `<p>${fill('', 'about.text')}</p>`;
+  const photo = a.photo
+    ? `<img class="about__photo" src="%BASE_URL%${escapeHtml(a.photo)}" alt="${fill(a.photoAlt, 'about.photoAlt')}" width="160" height="160" loading="lazy" decoding="async" />`
+    : '';
+  return `<div class="about">${photo}<div class="about__text flow">${text}</div></div>`;
+}
+
 /** Blocos disponíveis para <!-- render:nome --> no index.html */
 export const renderers = {
   skills,
@@ -124,6 +136,7 @@ export const renderers = {
   education: (profile) => timeline(profile, 'education'),
   publications,
   certifications,
+  about,
   personJsonLd,
   analytics,
 };
